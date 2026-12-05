@@ -1,0 +1,88 @@
+/*
+ * Tokens de diseño de Wilcar.
+ *
+ * Paleta extraída del logo original (sharp + node-vibrant sobre el JPG de Wix):
+ *   negro del logo   #201f1d  (cálido, no negro puro)
+ *   rojo del aro     #a8483a–#b4584a (Vibrant), afinado a #b8483a
+ *   gris de la rueda escala de aceros
+ * El rojo es el único acento y se usa poco: aro, CTA principal, marcas técnicas.
+ */
+:root {
+  /* Grafitos (fondos oscuros) */
+  --grafito-950: #0e0f10;
+  --grafito-900: #141517;
+  --grafito-850: #1a1b1e;
+  --grafito-800: #202226;
+  --grafito-700: #2b2e33;
+  --grafito-600: #3a3d42;
+
+  /* Aceros (texto secundario, líneas) */
+  --acero-500: #80848a; /* AA (4.5:1) sobre los grafitos */
+  --acero-400: #9a9ea4;
+  --acero-300: #c2c5c9;
+
+  /* Claros: hueso de cabina, papel técnico */
+  --hueso: #f2f1ec;
+  --hueso-200: #e6e4dd;
+  --hueso-300: #d6d3ca;
+  --blanco: #ffffff;
+
+  /* Del logo */
+  --tinta: #201f1d;
+  --acento: #b8483a;
+  --acento-vivo: #e0644f; /* texto/acento sobre fondo oscuro (AA) */
+  --acento-hondo: #973628; /* texto/acento sobre fondo claro (AA) */
+
+  --exito: #5fbf7a;
+  --exito-hondo: #2c7a45;
+
+  /* Tipografía */
+  --f-display: 'Big Shoulders Display', 'Arial Narrow', 'Roboto Condensed', sans-serif;
+  --f-texto: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  --t-xs: 0.75rem;
+  --t-s: 0.875rem;
+  --t-m: 1rem;
+  --t-l: 1.125rem;
+  --t-xl: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --t-2xl: clamp(2rem, 1.4rem + 2.6vw, 3.25rem);
+  --t-3xl: clamp(2.6rem, 1.6rem + 4.6vw, 5.25rem);
+  --t-hero: clamp(3.4rem, 1.6rem + 8.4vw, 9.5rem);
+
+  /* Espaciado (escala de 4) */
+  --e-1: 0.25rem;
+  --e-2: 0.5rem;
+  --e-3: 0.75rem;
+  --e-4: 1rem;
+  --e-5: 1.5rem;
+  --e-6: 2rem;
+  --e-7: 3rem;
+  --e-8: 4rem;
+  --e-9: 6rem;
+  --e-10: 8rem;
+  --seccion: clamp(4.5rem, 3rem + 7vw, 9rem);
+  --margen: clamp(1rem, 0.5rem + 3vw, 3rem);
+  --ancho: 1240px;
+
+  /* Radios: industriales, casi rectos */
+  --r-s: 2px;
+  --r-m: 4px;
+  --r-l: 8px;
+  --r-full: 999px;
+
+  /* Sombras */
+  --s-1: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 1px 2px rgb(0 0 0 / 0.35);
+  --s-2: 0 12px 32px -12px rgb(0 0 0 / 0.55);
+  --s-3: 0 30px 80px -30px rgb(0 0 0 / 0.7);
+
+  /* Movimiento */
+  --d-rapida: 160ms;
+  --d-media: 320ms;
+  --d-lenta: 700ms;
+  --c-salida: cubic-bezier(0.16, 1, 0.3, 1);
+  --c-entrada: cubic-bezier(0.7, 0, 0.84, 0);
+  --c-suave: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --alto-header: 64px;
+}
