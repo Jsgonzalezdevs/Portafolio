@@ -27,7 +27,8 @@ export const Projects: React.FC = () => {
       title: 'LukApp',
       description: t.projects.lukappDesc,
       logoSrc: '/logo-lukapp.png',
-      link: 'https://lukapp.app',
+      // Ficha oficial en Google Play: buscar «LukApp» en la tienda muestra también otra app con el mismo nombre.
+      link: 'https://play.google.com/store/apps/details?id=lukApp.App',
       tags: ['Android', 'PWA', 'IA'],
       bgClass: 'bg-[#18181b]',
       pClass: 'p-1.5',
