@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Tablet } from 'lucide-react';
+import { Tablet, Wine } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 
 interface Project {
@@ -55,8 +55,17 @@ export const Projects: React.FC = () => {
       description: t.projects.monkeymanDesc,
       logoSrc: '/logomonkeyman.jpg',
       link: 'https://monkeymanproject.com',
+      tags: ['React', 'Supabase', 'PostgreSQL', 'Vercel'],
       bgClass: 'bg-transparent',
       pClass: 'p-0',
+    },
+    {
+      title: 'Fábrica de Licores del Tolima',
+      description: t.projects.licoresDesc,
+      icon: <Wine className="h-8 w-8 text-white" strokeWidth={1.5} aria-hidden="true" />,
+      link: 'https://www.fabricadelicoresdeltolima.com/',
+      tags: ['WordPress'],
+      bgClass: 'bg-neutral-900',
     },
     {
       title: t.projects.asistenteTitle,

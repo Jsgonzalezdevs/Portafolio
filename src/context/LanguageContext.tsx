@@ -45,6 +45,7 @@ interface Translations {
     autosuiteDesc: string;
     wbsDesc: string;
     monkeymanDesc: string;
+    licoresDesc: string;
     asistenteTitle: string;
     asistenteDesc: string;
     personal: string;
@@ -110,7 +111,7 @@ const translations: Record<Language, Translations> = {
           role: 'Rediseño y administración web',
           date: 'SEP 2026 – PRESENTE',
           points: [
-            'Rediseñé el sitio web existente y me encargo de su administración y mantenimiento.',
+            'Rediseñé el sitio institucional (WordPress) de la fábrica de Aguardiente Tapa Roja y me encargo de su administración y mantenimiento.',
           ],
         },
         {
@@ -127,7 +128,7 @@ const translations: Record<Language, Translations> = {
           date: '2026',
           points: [
             'World Business Services (jun – jul 2026): sitio completo en React, con base de datos y panel de superadministrador.',
-            'Monkey Man Project: sitio hecho desde cero, fiel al diseño del cliente, con tienda y cuestionario interactivo.',
+            'Monkey Man Project (desde jun 2026): sitio hecho desde cero con React, Supabase y Vercel, fiel al diseño del cliente, con tienda y cuestionario interactivo.',
           ],
         },
       ],
@@ -141,12 +142,16 @@ const translations: Record<Language, Translations> = {
         },
         {
           org: 'Platzi',
-          role: 'Cursos de desarrollo de software',
-          points: [],
+          role: '11 cursos aprobados',
+          points: [
+            'Fundamentos de Ingeniería de Software · HTML (ene 2026) · CSS (may 2026).',
+            'Introducción a la Inteligencia Artificial (jul 2026) · Gemini en Google Workspace (ago 2026).',
+            'Creación de Páginas Web con ChatGPT · Configuración de Entorno de Desarrollo en Windows (sept 2024).',
+          ],
         },
         {
           org: 'Inglés',
-          role: 'Nivel B1',
+          role: 'Nivel B1, verificado por Platzi',
           points: [],
         },
       ],
@@ -159,6 +164,7 @@ const translations: Record<Language, Translations> = {
       autosuiteDesc: 'Plataforma web y app móvil para gestionar talleres automotrices: inventario, órdenes de servicio y roles de usuario. En producción.',
       wbsDesc: 'Proveedor líder de equipos médicos de alta calidad: bombas de infusión, monitores de pacientes, desfibriladores y sistemas de soporte vital en Colombia.',
       monkeymanDesc: 'Sitio para un estudio creativo, hecho desde cero según el diseño del cliente: interfaz estilo escritorio, tienda y cuestionario interactivo.',
+      licoresDesc: 'Sitio institucional de la fábrica del Aguardiente Tapa Roja: rediseño, catálogo de licores y administración continua.',
       asistenteTitle: 'Asistente Mac + Tablet',
       asistenteDesc: 'Asistente de voz y panel para tablet Android conectado a un agente en la Mac: agenda, alarmas, clima, música y chat con IA, y sigue funcionando sin conexión.',
       personal: 'Proyecto personal',
@@ -222,7 +228,7 @@ const translations: Record<Language, Translations> = {
           role: 'Website redesign & administration',
           date: 'SEP 2026 – PRESENT',
           points: [
-            'Redesigned the existing website and handle its administration and maintenance.',
+            'Redesigned the institutional website (WordPress) of the Tapa Roja aguardiente factory and handle its administration and maintenance.',
           ],
         },
         {
@@ -239,7 +245,7 @@ const translations: Record<Language, Translations> = {
           date: '2026',
           points: [
             'World Business Services (Jun – Jul 2026): full website in React, with a database and a super-admin panel.',
-            'Monkey Man Project: website built from scratch, true to the client\'s design, with a store and an interactive questionnaire.',
+            'Monkey Man Project (since Jun 2026): website built from scratch with React, Supabase and Vercel, true to the client\'s design, with a store and an interactive questionnaire.',
           ],
         },
       ],
@@ -253,12 +259,16 @@ const translations: Record<Language, Translations> = {
         },
         {
           org: 'Platzi',
-          role: 'Software development courses',
-          points: [],
+          role: '11 courses completed',
+          points: [
+            'Software Engineering Fundamentals · HTML (Jan 2026) · CSS (May 2026).',
+            'Introduction to Artificial Intelligence (Jul 2026) · Gemini in Google Workspace (Aug 2026).',
+            'Building Websites with ChatGPT · Development Environment Setup on Windows (Sep 2024).',
+          ],
         },
         {
           org: 'English',
-          role: 'B1 level',
+          role: 'B1 level, verified by Platzi',
           points: [],
         },
       ],
@@ -271,6 +281,7 @@ const translations: Record<Language, Translations> = {
       autosuiteDesc: 'Web platform and mobile app for running automotive workshops: inventory, service orders and user roles. In production.',
       wbsDesc: 'Leading provider of high-quality medical equipment: infusion pumps, patient monitors, defibrillators, and life support systems in Colombia.',
       monkeymanDesc: 'Website for a creative studio, built from scratch to the client\'s design: desktop-style interface, store and interactive questionnaire.',
+      licoresDesc: 'Institutional website for the maker of Tapa Roja aguardiente: redesign, liquor catalog and ongoing administration.',
       asistenteTitle: 'Mac + Tablet Assistant',
       asistenteDesc: 'Voice assistant and dashboard for an Android tablet, backed by an agent running on the Mac: calendar, alarms, weather, music and AI chat, and it keeps working offline.',
       personal: 'Personal project',
