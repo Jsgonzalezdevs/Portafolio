@@ -1,4 +1,4 @@
-import React, { useId, useState } from 'react';
+import React, { useEffect, useId, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Send } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
@@ -22,6 +22,13 @@ export const buildWhatsapp = (name: string, message: string) => {
   return text ? `${CONTACTO.whatsapp}?text=${encodeURIComponent(text)}` : CONTACTO.whatsapp;
 };
 
+/** «Cotizar» en Servicios pre-llena el mensaje del formulario con este evento. */
+export const COTIZAR_EVENT = 'portafolio:cotizar';
+
+export const pedirCotizacion = (mensaje: string) => {
+  window.dispatchEvent(new CustomEvent<string>(COTIZAR_EVENT, { detail: mensaje }));
+};
+
 const fieldClass =
   'w-full rounded-xl border border-white/10 bg-neutral-950/80 px-4 py-3 text-sm text-white placeholder:text-neutral-600 transition-colors focus:border-white/40 focus:outline-none';
 
@@ -31,6 +38,17 @@ export const Contact: React.FC = () => {
   const [message, setMessage] = useState('');
   const nameId = useId();
   const messageId = useId();
+  const messageRef = useRef<HTMLTextAreaElement>(null);
+
+  useEffect(() => {
+    const onCotizar = (e: Event) => {
+      setMessage((e as CustomEvent<string>).detail);
+      // Sin desplazar: el scroll suave hacia #contacto ya va en camino.
+      messageRef.current?.focus({ preventScroll: true });
+    };
+    window.addEventListener(COTIZAR_EVENT, onCotizar);
+    return () => window.removeEventListener(COTIZAR_EVENT, onCotizar);
+  }, []);
 
   const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -81,6 +99,7 @@ export const Contact: React.FC = () => {
         <label htmlFor={messageId} className="sr-only">{t.contact.message}</label>
         <textarea
           id={messageId}
+          ref={messageRef}
           required
           rows={5}
           value={message}

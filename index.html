@@ -4,9 +4,9 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/webp" href="/picture-profile.webp" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>Julian Gonzalez | Software Developer & Full Stack Dev</title>
-    <meta name="description" content="Portafolio profesional de Julian Gonzalez, Técnico en Sistemas y Desarrollador Full Stack. Especialista en crear interfaces interactivas y dinámicas en React, PHP y CSS." />
-    <meta name="keywords" content="Julian Gonzalez, Desarrollador de Software, Full Stack, React, PHP, CSS, AutoSuite, Ciberseguridad, Portafolio" />
+    <title>Julian Gonzalez | Desarrollador web y de apps en Ibagué, Colombia</title>
+    <meta name="description" content="Julian Gonzalez, desarrollador web y de apps en Ibagué, Colombia. Creo páginas web, aplicaciones a la medida y apps móviles para negocios y emprendedores." />
+    <meta name="keywords" content="desarrollador web Ibagué, páginas web Ibagué, desarrollo de apps Colombia, aplicaciones a la medida, freelance, React, WordPress, Julian Gonzalez, LukApp, AutoSuite" />
     <meta name="author" content="Julian Gonzalez" />
     <link rel="canonical" href="https://juliangonzalez.lat/" />
 
@@ -33,8 +33,8 @@
     <meta property="og:locale" content="es_CO" />
     <meta property="og:locale:alternate" content="en_US" />
     <meta property="og:url" content="https://juliangonzalez.lat/" />
-    <meta property="og:title" content="Julian Gonzalez | Software Developer" />
-    <meta property="og:description" content="Portafolio profesional de Julian Gonzalez, Técnico en Sistemas y Desarrollador Full Stack." />
+    <meta property="og:title" content="Julian Gonzalez | Desarrollador web y de apps" />
+    <meta property="og:description" content="Julian Gonzalez, desarrollador web y de apps en Ibagué, Colombia. Creo páginas web, aplicaciones a la medida y apps móviles para negocios y emprendedores." />
     <meta property="og:image" content="https://juliangonzalez.lat/og-image.png" />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
@@ -43,27 +43,48 @@
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Julian Gonzalez | Software Developer" />
-    <meta name="twitter:description" content="Portafolio profesional de Julian Gonzalez, Técnico en Sistemas y Desarrollador Full Stack." />
+    <meta name="twitter:title" content="Julian Gonzalez | Desarrollador web y de apps" />
+    <meta name="twitter:description" content="Julian Gonzalez, desarrollador web y de apps en Ibagué, Colombia. Creo páginas web, aplicaciones a la medida y apps móviles para negocios y emprendedores." />
     <meta name="twitter:image" content="https://juliangonzalez.lat/og-image.png" />
     <meta name="twitter:image:alt" content="Julian Gonzalez, Software Developer · Full Stack" />
 
     <!-- Structured Data (schema.org Person) -->
+    <!-- Structured Data: la persona y su servicio profesional en Ibagué
+         (ayuda a aparecer en búsquedas locales como «desarrollador web Ibagué»). -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Julian Gonzalez",
-        "url": "https://juliangonzalez.lat/",
-        "image": "https://juliangonzalez.lat/picture-profile.png",
-        "jobTitle": "Full Stack Developer",
-        "knowsAbout": ["React", "TypeScript", "PHP", "Node.js", "Tailwind CSS", "Kotlin", "Docker"],
-        "email": "mailto:Jsgonzalezdevs@gmail.com",
-        "sameAs": [
-          "https://github.com/Jsgonzalezdevs",
-          "https://www.linkedin.com/in/julian-gonzalez-299a81410/",
-          "https://www.instagram.com/juliangon16/",
-          "https://www.facebook.com/profile.php?id=100065471632139"
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://juliangonzalez.lat/#persona",
+            "name": "Julian Gonzalez",
+            "url": "https://juliangonzalez.lat/",
+            "image": "https://juliangonzalez.lat/picture-profile.png",
+            "jobTitle": "Desarrollador Full Stack",
+            "email": "mailto:Jsgonzalezdevs@gmail.com",
+            "knowsAbout": ["React", "TypeScript", "Supabase", "PostgreSQL", "WordPress", "Desarrollo web", "Apps móviles"],
+            "alumniOf": { "@type": "EducationalOrganization", "name": "SENA" },
+            "address": { "@type": "PostalAddress", "addressLocality": "Ibagué", "addressRegion": "Tolima", "addressCountry": "CO" },
+            "sameAs": [
+              "https://github.com/Jsgonzalezdevs",
+              "https://www.linkedin.com/in/julian-gonzalez-299a81410/",
+              "https://www.instagram.com/juliangon16/",
+              "https://www.facebook.com/profile.php?id=100065471632139"
+            ]
+          },
+          {
+            "@type": "ProfessionalService",
+            "@id": "https://juliangonzalez.lat/#servicio",
+            "name": "Julian Gonzalez · Desarrollo web y de apps",
+            "url": "https://juliangonzalez.lat/",
+            "image": "https://juliangonzalez.lat/og-image.png",
+            "description": "Páginas web, aplicaciones a la medida, apps móviles y administración de sitios WordPress.",
+            "founder": { "@id": "https://juliangonzalez.lat/#persona" },
+            "address": { "@type": "PostalAddress", "addressLocality": "Ibagué", "addressRegion": "Tolima", "addressCountry": "CO" },
+            "areaServed": { "@type": "Country", "name": "Colombia" },
+            "availableLanguage": ["es", "en"]
+          }
         ]
       }
     </script>

@@ -83,6 +83,13 @@ export const Navbar: React.FC = () => {
               row with the logo and toggle without wrapping, so they move into
               the panel behind the toggle button. */}
           <a
+            href="#servicios"
+            onClick={(e) => navigate(e, 'servicios')}
+            className="hidden md:inline-flex items-center justify-center whitespace-nowrap rounded-full border border-white/20 bg-transparent px-5 py-2 text-xs font-semibold tracking-wider text-white transition-all duration-300 hover:border-white hover:bg-white/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black uppercase"
+          >
+            {t.navbar.services}
+          </a>
+          <a
             href="#sobre-mi"
             onClick={(e) => navigate(e, 'sobre-mi')}
             className="hidden md:inline-flex items-center justify-center whitespace-nowrap rounded-full border border-white/20 bg-transparent px-5 py-2 text-xs font-semibold tracking-wider text-white transition-all duration-300 hover:border-white hover:bg-white/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black uppercase"
@@ -123,6 +130,13 @@ export const Navbar: React.FC = () => {
             className="overflow-hidden border-t border-white/[0.08] bg-black/90 backdrop-blur-md md:hidden"
           >
             <div className="flex flex-col gap-3 px-6 py-5">
+              <a
+                href="#servicios"
+                onClick={(e) => navigate(e, 'servicios')}
+                className="inline-flex items-center justify-center rounded-full border border-white/20 px-5 py-3 text-xs font-semibold tracking-wider text-white transition-all hover:border-white hover:bg-white/5 uppercase"
+              >
+                {t.navbar.services}
+              </a>
               <a
                 href="#sobre-mi"
                 onClick={(e) => navigate(e, 'sobre-mi')}

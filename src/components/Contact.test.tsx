@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, act } from '@testing-library/react';
 import { LanguageProvider } from '../context/LanguageContext';
-import { Contact, buildMailto, buildWhatsapp } from './Contact';
+import { Contact, buildMailto, buildWhatsapp, pedirCotizacion } from './Contact';
 
 // jsdom no trae IntersectionObserver y framer-motion lo usa para whileInView.
 vi.stubGlobal(
@@ -35,5 +35,15 @@ describe('Contact', () => {
 
     fireEvent.change(screen.getByRole('textbox', { name: /mensaje|message/i }), { target: { value: 'Hola' } });
     expect(screen.getByRole('link', { name: /whatsapp/i })).toHaveAttribute('href', 'https://wa.me/573187865403?text=Hola');
+  });
+
+  it('prefills the message when a service asks for a quote', () => {
+    render(
+      <LanguageProvider>
+        <Contact />
+      </LanguageProvider>
+    );
+    act(() => pedirCotizacion('Hola Julian, quiero cotizar: Apps móviles.'));
+    expect(screen.getByRole('textbox', { name: /mensaje|message/i })).toHaveValue('Hola Julian, quiero cotizar: Apps móviles.');
   });
 });

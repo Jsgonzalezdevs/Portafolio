@@ -9,6 +9,10 @@ import { AboutMe } from './components/AboutMe';
 import { Experience } from './components/Experience';
 import { Projects } from './components/Projects';
 import { Contact } from './components/Contact';
+import { Highlights } from './components/Highlights';
+import { Services } from './components/Services';
+import { Process } from './components/Process';
+import { WhatsappButton } from './components/WhatsappButton';
 import { Footer } from './components/Footer';
 
 // Páginas personales: cada una en su propio bundle, para que quien visita el
@@ -37,15 +41,21 @@ const Portfolio: React.FC = () => {
 
           {/* Main Content Layout */}
           <main className="relative z-10 mx-auto max-w-5xl">
+            {/* Orden pensado para un cliente: qué haces, qué has hecho, cómo trabajas, quién eres. */}
             <Hero />
+            <Highlights />
+            <Services />
+            <Projects />
+            <Process />
             <AboutMe />
             <Experience />
-            <Projects />
             <Contact />
           </main>
 
           {/* Footer / Social links */}
           <Footer />
+
+          <WhatsappButton />
         </div>
       </MotionConfig>
     </LanguageProvider>

@@ -13,6 +13,7 @@ export interface TimelineEntry {
 interface Translations {
   navbar: {
     about: string;
+    services: string;
     contact: string;
     menu: string;
     login: string;
@@ -52,6 +53,24 @@ interface Translations {
     proximamenteTitle: string;
     proximamenteDesc: string;
   };
+  highlights: { value: string; label: string }[];
+  services: {
+    title: string;
+    subtitle: string;
+    cta: string;
+    /** Inicio del mensaje que se pre-llena en Contacto al pulsar «Cotizar». */
+    quote: string;
+    items: { title: string; desc: string }[];
+  };
+  process: {
+    title: string;
+    subtitle: string;
+    steps: { title: string; desc: string }[];
+  };
+  whatsapp: {
+    label: string;
+    text: string;
+  };
   contact: {
     title: string;
     subtitle: string;
@@ -74,6 +93,7 @@ const translations: Record<Language, Translations> = {
   es: {
     navbar: {
       about: 'Sobre Mi',
+      services: 'Servicios',
       contact: 'Contacto',
       menu: 'Abrir menú de navegación',
       login: 'LukApp — Finanzas',
@@ -173,6 +193,37 @@ const translations: Record<Language, Translations> = {
       proximamenteTitle: 'Próximamente',
       proximamenteDesc: 'Nuevos proyectos y soluciones en desarrollo. Próximamente se añadirán más detalles.',
     },
+    highlights: [
+      { value: '4.º', label: 'de 52 empresas en Pijaotech' },
+      { value: '5', label: 'proyectos en producción' },
+      { value: 'Google Play', label: 'app propia publicada' },
+    ],
+    services: {
+      title: 'SERVICIOS',
+      subtitle: 'L O &nbsp; Q U E &nbsp; H A G O',
+      cta: 'Cotizar',
+      quote: 'Hola Julian, quiero cotizar: ',
+      items: [
+        { title: 'Páginas web para negocios', desc: 'Sitios rápidos y modernos, fáciles de administrar, que se ven bien en el celular y ayudan a que te encuentren en Google.' },
+        { title: 'Aplicaciones web a la medida', desc: 'Sistemas para organizar tu negocio: inventarios, órdenes, usuarios y reportes. Como AutoSuite para talleres.' },
+        { title: 'Apps móviles', desc: 'Apps para Android conectadas a tu sistema y publicadas en la tienda. Como LukApp, disponible en Google Play.' },
+        { title: 'Rediseño y administración WordPress', desc: 'Renuevo tu sitio actual y me encargo de mantenerlo al día. Como con la Fábrica de Licores del Tolima.' },
+      ],
+    },
+    process: {
+      title: 'CÓMO TRABAJO',
+      subtitle: 'P A S O &nbsp; A &nbsp; P A S O',
+      steps: [
+        { title: 'Conversamos', desc: 'Me cuentas tu idea o lo que necesita tu negocio, sin compromiso.' },
+        { title: 'Propuesta', desc: 'Te envío qué voy a construir, en cuánto tiempo y cuánto cuesta.' },
+        { title: 'Desarrollo', desc: 'Te muestro avances durante el proceso para ajustar a tiempo.' },
+        { title: 'Entrega y soporte', desc: 'Publico el proyecto y te sigo acompañando después del lanzamiento.' },
+      ],
+    },
+    whatsapp: {
+      label: 'Escribir por WhatsApp',
+      text: 'Hola Julian, vi tu portafolio y quiero cotizar un proyecto.',
+    },
     contact: {
       title: 'CONTACTO',
       subtitle: 'H A B L E M O S',
@@ -193,6 +244,7 @@ const translations: Record<Language, Translations> = {
   en: {
     navbar: {
       about: 'About Me',
+      services: 'Services',
       contact: 'Contact',
       menu: 'Open navigation menu',
       login: 'LukApp — Finance',
@@ -291,6 +343,37 @@ const translations: Record<Language, Translations> = {
       personal: 'Personal project',
       proximamenteTitle: 'Coming Soon',
       proximamenteDesc: 'New projects and solutions in development. More details will be added soon.',
+    },
+    highlights: [
+      { value: '4th', label: 'of 52 companies at Pijaotech' },
+      { value: '5', label: 'projects in production' },
+      { value: 'Google Play', label: 'own app published' },
+    ],
+    services: {
+      title: 'SERVICES',
+      subtitle: 'W H A T &nbsp; I &nbsp; D O',
+      cta: 'Get a quote',
+      quote: 'Hi Julian, I would like a quote for: ',
+      items: [
+        { title: 'Websites for businesses', desc: 'Fast, modern sites that are easy to manage, look great on phones and help people find you on Google.' },
+        { title: 'Custom web applications', desc: 'Systems to run your business: inventory, orders, users and reports. Like AutoSuite for workshops.' },
+        { title: 'Mobile apps', desc: 'Android apps connected to your system and published on the store. Like LukApp, available on Google Play.' },
+        { title: 'WordPress redesign & management', desc: 'I refresh your current site and keep it up to date. Like the Fábrica de Licores del Tolima.' },
+      ],
+    },
+    process: {
+      title: 'HOW I WORK',
+      subtitle: 'S T E P &nbsp; B Y &nbsp; S T E P',
+      steps: [
+        { title: 'We talk', desc: 'You tell me your idea or what your business needs, no strings attached.' },
+        { title: 'Proposal', desc: 'I send you what I will build, how long it takes and what it costs.' },
+        { title: 'Development', desc: 'I show you progress along the way so we can adjust in time.' },
+        { title: 'Launch & support', desc: 'I publish the project and keep supporting you after launch.' },
+      ],
+    },
+    whatsapp: {
+      label: 'Message on WhatsApp',
+      text: 'Hi Julian, I saw your portfolio and would like a quote for a project.',
     },
     contact: {
       title: 'CONTACT',
