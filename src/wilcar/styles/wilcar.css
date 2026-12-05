@@ -1305,6 +1305,10 @@ h3.titulo {
   grid-template-columns: repeat(2, 1fr);
   gap: var(--e-3);
 }
+.servicio__foto {
+  border-radius: var(--r-m);
+  overflow: hidden;
+}
 .galeria__item .foto {
   aspect-ratio: 1 / 1 !important;
 }
@@ -1354,14 +1358,12 @@ h3.titulo {
     aspect-ratio: 16 / 9 !important;
   }
   .galeria__item--4,
-  .galeria__item--5,
-  .galeria__item--6 {
-    grid-column: span 4;
+  .galeria__item--5 {
+    grid-column: span 6;
   }
   .galeria__item--4 .foto,
-  .galeria__item--5 .foto,
-  .galeria__item--6 .foto {
-    aspect-ratio: 4 / 3 !important;
+  .galeria__item--5 .foto {
+    aspect-ratio: 16 / 9 !important;
   }
 }
 

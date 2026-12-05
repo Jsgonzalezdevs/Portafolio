@@ -16,11 +16,25 @@ export interface FotoReal {
   alt: string;
 }
 
-export const fotos: Partial<Record<string, FotoReal>> = {};
+/**
+ * Fotos tomadas de la ficha de Wilcar en Google Maps (subidas por el taller / sus
+ * clientes). POR CONFIRMAR con Wilcar que se pueden usar; reemplazar por fotos
+ * propias en alta cuando las manden.
+ */
+export const fotos: Partial<Record<string, FotoReal>> = {
+  'hero-fachada': { anchos: [640, 1200], alto: 1500, alt: 'Fachada de Wilcar con su aviso, el mural de servicios y la entrada al taller' },
+  'taller-elevador': { anchos: [800, 1600], alto: 1200, alt: 'Camioneta levantada en el elevador dentro del taller' },
+  'trabajo-01': { anchos: [600, 1200], alto: 1600, alt: 'Recepción y zona de trabajo del taller Wilcar' },
+  'trabajo-02': { anchos: [640, 1040], alto: 780, alt: 'Técnico de Wilcar revisando los frenos de una rueda delantera' },
+  'trabajo-03': { anchos: [640, 1040], alto: 780, alt: 'Renault Sandero con el capó abierto mientras un técnico trabaja en la suspensión' },
+  'trabajo-04': { anchos: [640, 1040], alto: 780, alt: 'Renault Duster con el capó abierto dentro del taller' },
+  'trabajo-05': { anchos: [640, 1040], alto: 780, alt: 'Carro sobre el elevador de alineación con el equipo al lado' },
+};
 
 /** Lo que el sitio espera, con su proporción. Sirve de lista de pendientes. */
 export const FOTOS_ESPERADAS = {
-  hero: { archivo: 'hero-cabina', proporcion: '4 / 5', pie: 'Cabina de pintura con un carro adentro' },
+  hero: { archivo: 'hero-fachada', proporcion: '4 / 5', pie: 'Fachada del taller' },
+  taller: { archivo: 'taller-elevador', proporcion: '4 / 3', pie: 'Carro en el elevador' },
   antes: { archivo: 'latoneria-antes', proporcion: '4 / 3', pie: 'Antes' },
   despues: { archivo: 'latoneria-despues', proporcion: '4 / 3', pie: 'Después' },
   escaner: { archivo: 'escaner-diagnostico', proporcion: '3 / 2', pie: 'Escáner conectado al puerto OBD' },
@@ -28,10 +42,9 @@ export const FOTOS_ESPERADAS = {
 } as const;
 
 export const GALERIA = [
-  { archivo: 'trabajo-01', proporcion: '4 / 5', pie: 'Trabajo de pintura' },
-  { archivo: 'trabajo-02', proporcion: '4 / 3', pie: 'Latonería' },
-  { archivo: 'trabajo-03', proporcion: '1 / 1', pie: 'Detalle del acabado' },
-  { archivo: 'trabajo-04', proporcion: '4 / 3', pie: 'Cabina de pintura' },
-  { archivo: 'trabajo-05', proporcion: '4 / 5', pie: 'Alineación' },
-  { archivo: 'trabajo-06', proporcion: '4 / 3', pie: 'Entrega' },
+  { archivo: 'trabajo-01', proporcion: '3 / 4', pie: 'Recepción del taller' },
+  { archivo: 'trabajo-02', proporcion: '4 / 3', pie: 'Revisión de frenos' },
+  { archivo: 'trabajo-03', proporcion: '4 / 3', pie: 'Suspensión de un Sandero' },
+  { archivo: 'trabajo-04', proporcion: '4 / 3', pie: 'Duster en revisión' },
+  { archivo: 'trabajo-05', proporcion: '4 / 3', pie: 'Elevador de alineación' },
 ] as const;

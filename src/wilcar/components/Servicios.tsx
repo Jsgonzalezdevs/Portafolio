@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, MoveHorizontal } from 'lucide-react';
 import { negocio, formatoPesos, type ServicioId } from '../data/negocio';
-import { FOTOS_ESPERADAS } from '../data/fotos';
+import { FOTOS_ESPERADAS, fotos } from '../data/fotos';
 import { prefiereQuieto } from '../lib/navegar';
 import { Rotulo, Titulo } from './Comunes';
 import { Foto } from './Foto';
@@ -41,6 +41,9 @@ const BotonAgendar = ({ id, onAgendar }: { id: ServicioId; onAgendar: Agendar })
 );
 
 /* ── Latonería y pintura: comparador antes / después ───────────────────── */
+/** El comparador solo aparece cuando hay un par real de fotos antes / después. */
+const hayAntesYDespues = Boolean(fotos[FOTOS_ESPERADAS.antes.archivo] && fotos[FOTOS_ESPERADAS.despues.archivo]);
+
 function Comparador() {
   const [pos, setPos] = useState(50);
   return (
@@ -219,8 +222,14 @@ export function Servicios({ onAgendar }: { onAgendar: Agendar }) {
             <BotonAgendar id="latoneria" onAgendar={onAgendar} />
           </div>
           <div className="servicio__visual">
-            <Comparador />
-            <p className="servicio__pista">Arrastre para comparar</p>
+            {hayAntesYDespues ? (
+              <>
+                <Comparador />
+                <p className="servicio__pista">Arrastre para comparar</p>
+              </>
+            ) : (
+              <Foto {...FOTOS_ESPERADAS.taller} tono="claro" className="servicio__foto" sizes="(min-width: 1024px) 55vw, 100vw" />
+            )}
           </div>
         </div>
       </article>

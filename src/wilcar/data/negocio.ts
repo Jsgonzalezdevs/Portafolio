@@ -64,7 +64,7 @@ export const negocio = {
     instagram: 'https://www.instagram.com/wilcar_ibague/',
     facebook: 'https://www.facebook.com/WilcarIbagueS/',
   },
-  googleMaps: 'https://maps.google.com/?cid=15977968332490359811',
+  googleMaps: 'https://maps.google.com/?cid=6209040803698132426',
 
   /**
    * POR CONFIRMAR. Índice = día de la semana de JavaScript (0 = domingo).

@@ -78,7 +78,7 @@ export function Hero() {
             </div>
           </div>
           <p className="hero__ficha" aria-hidden="true">
-            <span>CABINA PRESURIZADA</span>
+            <span>AV. AMBALÁ · SAN SIMÓN</span>
             <span>{negocio.coordenadas.lat.toFixed(4)}° N · {Math.abs(negocio.coordenadas.lng).toFixed(4)}° O</span>
           </p>
         </div>
