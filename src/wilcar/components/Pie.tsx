@@ -114,7 +114,7 @@ export function NoEncontrada() {
         </h1>
         <p>La dirección que buscó no existe o cambió. Lo llevamos de vuelta.</p>
         <div className="no-encontrada__btns">
-          <a className="btn btn--acento btn--l" href="/wilcar-ibague">
+          <a className="btn btn--acento btn--l" href="/wilcar">
             <ArrowLeft size={18} strokeWidth={1.75} aria-hidden="true" /> Volver al inicio
           </a>
           <a className="btn btn--linea btn--l" href={negocio.telefono.tel}>

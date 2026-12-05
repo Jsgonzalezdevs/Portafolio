@@ -73,18 +73,22 @@
       ]
     }
   ],
+  "redirects": [
+    { "source": "/wilcar-ibague", "destination": "/wilcar", "permanent": true },
+    { "source": "/wilcar-ibague/:path*", "destination": "/wilcar/:path*", "permanent": true }
+  ],
   "rewrites": [
     {
       "source": "/app",
       "destination": "/app/index.html"
     },
     {
-      "source": "/wilcar-ibague",
-      "destination": "/wilcar-ibague/index.html"
+      "source": "/wilcar",
+      "destination": "/wilcar/index.html"
     },
     {
-      "source": "/wilcar-ibague/:path*",
-      "destination": "/wilcar-ibague/index.html"
+      "source": "/wilcar/:path*",
+      "destination": "/wilcar/index.html"
     },
     {
       "source": "/:path*",

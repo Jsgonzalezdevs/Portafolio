@@ -46,7 +46,7 @@ export const Projects: React.FC = () => {
       title: 'Wilcar Ibagué',
       description: t.projects.wilcarDesc,
       logoSrc: '/wilcar/logo-wilcar-blanco-200.webp',
-      link: '/wilcar-ibague',
+      link: '/wilcar',
       tags: ['React', 'GSAP', 'Lenis', 'SEO local'],
       bgClass: 'bg-[#D70209]',
       pClass: 'p-1.5',

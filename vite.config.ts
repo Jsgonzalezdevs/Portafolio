@@ -28,7 +28,7 @@ const sitemap = (): Plugin => ({
   },
 })
 
-// /wilcar-ibague: title, description, Open Graph y JSON-LD salen del mismo
+// /wilcar: title, description, Open Graph y JSON-LD salen del mismo
 // archivo que usa la página (negocio.ts), así no hay dos copias que se desfasen.
 const wilcarHead = (): Plugin => ({
   name: 'wilcar-head',
@@ -61,13 +61,13 @@ const wilcarHead = (): Plugin => ({
   },
 })
 
-// En dev y preview, lo mismo que hacen los rewrites de vercel.json: /wilcar-ibague
+// En dev y preview, lo mismo que hacen los rewrites de vercel.json: /wilcar
 // (sin barra) y cualquier subruta sirven la página de Wilcar, que pinta su 404.
 const wilcarRutas = (): Plugin => {
   const reescribir = (req: { url?: string }, _res: unknown, next: () => void) => {
     const [ruta, query = ''] = (req.url ?? '').split('?')
-    if (/^\/wilcar-ibague(\/[^.]*)?$/.test(ruta) && ruta !== '/wilcar-ibague/') {
-      req.url = '/wilcar-ibague/' + (ruta === '/wilcar-ibague' ? '' : 'index.html') + (query ? `?${query}` : '')
+    if (/^\/wilcar(\/[^.]*)?$/.test(ruta) && ruta !== '/wilcar/') {
+      req.url = '/wilcar/' + (ruta === '/wilcar' ? '' : 'index.html') + (query ? `?${query}` : '')
     }
     next()
   }
@@ -99,7 +99,7 @@ export default defineConfig({
         main: resolve(import.meta.dirname, 'index.html'),
         app: resolve(import.meta.dirname, 'app/index.html'),
         // Sitio de Wilcar (taller en Ibagué): página aparte, bundle propio.
-        wilcar: resolve(import.meta.dirname, 'wilcar-ibague/index.html'),
+        wilcar: resolve(import.meta.dirname, 'wilcar/index.html'),
       },
     },
   },

@@ -115,7 +115,7 @@ export const negocio = {
   ],
 
   sitio: {
-    url: 'https://juliangonzalez.lat/wilcar-ibague',
+    url: 'https://juliangonzalez.lat/wilcar',
     titulo: 'Wilcar · Taller automotriz en Ibagué | Latonería, pintura, escáner y alineación',
     descripcion:
       'Taller automotriz en Ibagué, Av. Ambalá (San Simón Parte Baja). Latonería y pintura en cabina presurizada, escáner y alineación y balanceo para todo tipo de carros.',

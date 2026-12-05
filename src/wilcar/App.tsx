@@ -8,7 +8,7 @@ import { PorQue, Galeria, Ubicacion } from './components/Secciones';
 import { Agendar } from './components/Agendar';
 import { Footer, BarraMovil, NoEncontrada } from './components/Pie';
 
-const RAIZ = '/wilcar-ibague';
+const RAIZ = '/wilcar';
 
 function Inicio() {
   const [servicio, setServicio] = useState<ServicioId | ''>('');
@@ -71,7 +71,7 @@ export function App() {
   const ruta = window.location.pathname.replace(/\/index\.html$/, '').replace(/\/+$/, '').toLowerCase();
   if (ruta === RAIZ) return <Inicio />;
 
-  // Cualquier otra ruta bajo /wilcar-ibague/ (Vercel la reescribe a esta página).
+  // Cualquier otra ruta bajo /wilcar/ (Vercel la reescribe a esta página).
   document.title = 'Página no encontrada · Wilcar Ibagué';
   const robots = document.createElement('meta');
   robots.name = 'robots';
