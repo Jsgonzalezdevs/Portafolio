@@ -45,11 +45,11 @@ export const Projects: React.FC = () => {
     {
       title: 'Wilcar Ibagué',
       description: t.projects.wilcarDesc,
-      logoSrc: '/wilcar/logo-wilcar.webp',
+      logoSrc: '/wilcar/logo-wilcar-blanco-200.webp',
       link: '/wilcar-ibague',
       tags: ['React', 'GSAP', 'Lenis', 'SEO local'],
-      bgClass: 'bg-white',
-      pClass: 'p-1',
+      bgClass: 'bg-[#D70209]',
+      pClass: 'p-1.5',
     },
     {
       title: 'World Business Services',

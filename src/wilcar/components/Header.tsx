@@ -12,14 +12,15 @@ const ENLACES = [
   { href: '#ubicacion', texto: 'Ubicación' },
 ];
 
-export const LogoPlaca = ({ className = '' }: { className?: string }) => (
-  <span className={`placa ${className}`}>
+/** Logo sin fondo. Blanco sobre negro y rojo; negro sobre cromo o blanco. */
+export const Logo = ({ variante = 'blanco', className = '' }: { variante?: 'blanco' | 'negro'; className?: string }) => (
+  <span className={`logo ${className}`}>
     <img
-      src="/wilcar/logo-wilcar-200.webp"
-      srcSet="/wilcar/logo-wilcar-200.webp 200w, /wilcar/logo-wilcar-400.webp 400w"
-      sizes="(min-width: 768px) 150px, 110px"
-      width={702}
-      height={356}
+      src={`/wilcar/logo-wilcar-${variante}-200.webp`}
+      srcSet={`/wilcar/logo-wilcar-${variante}-200.webp 200w, /wilcar/logo-wilcar-${variante}-400.webp 400w`}
+      sizes="(min-width: 768px) 170px, 90px"
+      width={662}
+      height={325}
       alt="Wilcar · Servicios y asesoría automotriz"
       decoding="async"
     />
@@ -53,7 +54,7 @@ export function Header() {
     <header className={`hdr ${compacto ? 'hdr--compacto' : ''} ${abierto ? 'hdr--abierto' : ''}`}>
       <div className="hdr__barra contenedor">
         <a href="#inicio" className="hdr__logo" aria-label="Wilcar, ir al inicio" onClick={() => alternar(false)}>
-          <LogoPlaca />
+          <Logo />
         </a>
 
         <nav className="hdr__nav" aria-label="Principal">

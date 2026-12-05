@@ -1,37 +1,47 @@
 /*
- * Tokens de diseño de Wilcar.
+ * Tokens de diseño de Wilcar: paleta oficial de la empresa.
  *
- * Paleta extraída del logo original (sharp + node-vibrant sobre el JPG de Wix):
- *   negro del logo   #201f1d  (cálido, no negro puro)
- *   rojo del aro     #a8483a–#b4584a (Vibrant), afinado a #b8483a
- *   gris de la rueda escala de aceros
- * El rojo es el único acento y se usa poco: aro, CTA principal, marcas técnicas.
+ *   Rojo Wilcar    #D70209  principal: fondos y botones
+ *   Rojo texto     #C91516  títulos y textos rojos sobre claro
+ *   Rojo profundo  #800103  mitad del degradado
+ *   Granate        #4A0001  final del degradado
+ *   Negro del logo #21201E  logo y fondos oscuros
+ *   Cromo          #E4E5E5  brillo del logo metálico (fondos claros)
+ *   Plata del rin  #B6B6B6  sombra del cromo
+ *   Blanco         #FFFFFF  logo sobre rojo y fondos claros
+ *
+ * Contraste (AA): el rojo Wilcar sobre el negro da 3.0:1, así que en oscuro
+ * solo va en texto grande o como marca (no en texto pequeño). El rojo texto
+ * sobre cromo da 4.6:1 y sobre blanco 5.8:1. Blanco sobre rojo: 5.4:1.
+ * Los tonos marcados «derivado» no son de la paleta: salen del negro o la
+ * plata para tener niveles de jerarquía con contraste suficiente.
  */
 :root {
-  /* Grafitos (fondos oscuros) */
-  --grafito-950: #0e0f10;
-  --grafito-900: #141517;
-  --grafito-850: #1a1b1e;
-  --grafito-800: #202226;
-  --grafito-700: #2b2e33;
-  --grafito-600: #3a3d42;
+  /* Rojos de marca */
+  --rojo: #d70209;
+  --rojo-texto: #c91516;
+  --rojo-profundo: #800103;
+  --granate: #4a0001;
+  --degradado-rojo: linear-gradient(135deg, var(--rojo) 0%, var(--rojo-profundo) 55%, var(--granate) 100%);
 
-  /* Aceros (texto secundario, líneas) */
-  --acero-500: #80848a; /* AA (4.5:1) sobre los grafitos */
-  --acero-400: #9a9ea4;
-  --acero-300: #c2c5c9;
+  /* Negros (fondos oscuros) */
+  --negro: #21201e;
+  --negro-hondo: #171614; /* derivado: footer, pantallas */
+  --negro-850: #292826; /* derivado */
+  --negro-700: #3a3936; /* derivado: líneas y campos */
+  --negro-600: #4d4b48; /* derivado: imprimante del titular */
 
-  /* Claros: hueso de cabina, papel técnico */
-  --hueso: #f2f1ec;
-  --hueso-200: #e6e4dd;
-  --hueso-300: #d6d3ca;
+  /* Metales */
+  --cromo: #e4e5e5;
+  --cromo-oscuro: #d3d4d4; /* derivado: placeholders sobre cromo */
+  --plata: #b6b6b6;
+  --plata-tenue: #9c9b98; /* derivado: texto terciario sobre negro (6.5:1) */
   --blanco: #ffffff;
 
-  /* Del logo */
-  --tinta: #201f1d;
-  --acento: #b8483a;
-  --acento-vivo: #e0644f; /* texto/acento sobre fondo oscuro (AA) */
-  --acento-hondo: #973628; /* texto/acento sobre fondo claro (AA) */
+  /* Texto sobre claro (cromo / blanco) */
+  --tinta: var(--negro);
+  --tinta-2: #4a4946; /* derivado: 7.1:1 sobre cromo */
+  --tinta-3: #5c5b58; /* derivado: 5.4:1 sobre cromo */
 
   --exito: #5fbf7a;
   --exito-hondo: #2c7a45;

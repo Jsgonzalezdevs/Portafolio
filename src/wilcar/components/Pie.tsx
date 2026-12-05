@@ -2,7 +2,7 @@ import { Phone, ArrowLeft } from 'lucide-react';
 import { negocio, DIAS } from '../data/negocio';
 import { franjasTexto } from '../lib/horario';
 import { enlaceWhatsApp } from '../lib/whatsapp';
-import { LogoPlaca } from './Header';
+import { Logo } from './Header';
 import { IconoFacebook, IconoInstagram, IconoWhatsApp } from './Iconos';
 
 export function Footer() {
@@ -12,7 +12,7 @@ export function Footer() {
     <footer className="pie">
       <div className="contenedor pie__grid">
         <div className="pie__marca">
-          <LogoPlaca className="placa--grande" />
+          <Logo className="logo--grande" />
           <p>
             {negocio.tipo} en {d.ciudad}. {negocio.descripcionCorta}
           </p>

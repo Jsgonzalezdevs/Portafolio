@@ -166,7 +166,7 @@ export function jsonLd() {
     description: negocio.descripcionCorta,
     url: negocio.sitio.url,
     image: negocio.sitio.ogImagen,
-    logo: 'https://juliangonzalez.lat/wilcar/logo-wilcar.png',
+    logo: 'https://juliangonzalez.lat/wilcar/logo-wilcar-negro.png',
     telephone: negocio.telefono.e164,
     email: negocio.correo,
     address: {
