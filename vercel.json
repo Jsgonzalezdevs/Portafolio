@@ -79,6 +79,14 @@
       "destination": "/app/index.html"
     },
     {
+      "source": "/wilcar-ibague",
+      "destination": "/wilcar-ibague/index.html"
+    },
+    {
+      "source": "/wilcar-ibague/:path*",
+      "destination": "/wilcar-ibague/index.html"
+    },
+    {
       "source": "/:path*",
       "destination": "/index.html"
     }
