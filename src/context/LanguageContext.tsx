@@ -116,10 +116,12 @@ const translations: Record<Language, Translations> = {
         },
         {
           org: 'LukApp',
-          role: 'Fundador y desarrollador',
+          role: 'Cofundador y desarrollador',
           date: 'AGO 2026 – PRESENTE',
           points: [
-            'Aplicación de finanzas personales con asistencia de IA y comandos de voz.',
+            'App de finanzas personales hecha en Colombia para Colombia, con IA y asesor financiero integrado. Nació para administrar mi propio pago de prácticas del SENA.',
+            'Cofundada con mi socio Josué Solano. 4.º puesto entre 52 empresas en el programa Pijaotech de Ibagué.',
+            'Empezó como PWA y el 30 de noviembre de 2026 la lanzamos en Google Play para Android. La versión para App Store está en camino.',
           ],
         },
         {
@@ -160,7 +162,7 @@ const translations: Record<Language, Translations> = {
     projects: {
       title: 'PROYECTOS',
       subtitle: 'E X P L O R A &nbsp; P R O Y E C T O S',
-      lukappDesc: 'Plataforma SaaS de finanzas personales asistida por IA, comandos de voz y analítica en tiempo real.',
+      lukappDesc: 'Finanzas personales con IA y asesor financiero, hecha en Colombia. En Google Play. 4.º de 52 en Pijaotech.',
       autosuiteDesc: 'Plataforma web y app móvil para gestionar talleres automotrices: inventario, órdenes de servicio y roles de usuario. En producción.',
       wbsDesc: 'Proveedor líder de equipos médicos de alta calidad: bombas de infusión, monitores de pacientes, desfibriladores y sistemas de soporte vital en Colombia.',
       monkeymanDesc: 'Sitio para un estudio creativo, hecho desde cero según el diseño del cliente: interfaz estilo escritorio, tienda y cuestionario interactivo.',
@@ -233,10 +235,12 @@ const translations: Record<Language, Translations> = {
         },
         {
           org: 'LukApp',
-          role: 'Founder & developer',
+          role: 'Co-founder & developer',
           date: 'AUG 2026 – PRESENT',
           points: [
-            'Personal finance app with AI assistance and voice commands.',
+            'Personal finance app made in Colombia for Colombians, with AI and a built-in financial advisor. It started as a way to manage my own SENA internship pay.',
+            'Co-founded with my partner Josué Solano. Ranked 4th out of 52 companies in Ibagué\'s Pijaotech program.',
+            'Started as a PWA and launched on Google Play for Android on November 30, 2026. The App Store version is on its way.',
           ],
         },
         {
@@ -277,7 +281,7 @@ const translations: Record<Language, Translations> = {
     projects: {
       title: 'PROJECTS',
       subtitle: 'E X P L O R E &nbsp; P R O J E C T S',
-      lukappDesc: 'AI-powered personal finance SaaS platform featuring voice command logging and real-time insights.',
+      lukappDesc: 'Personal finance with AI and a financial advisor, made in Colombia. On Google Play. 4th of 52 at Pijaotech.',
       autosuiteDesc: 'Web platform and mobile app for running automotive workshops: inventory, service orders and user roles. In production.',
       wbsDesc: 'Leading provider of high-quality medical equipment: infusion pumps, patient monitors, defibrillators, and life support systems in Colombia.',
       monkeymanDesc: 'Website for a creative studio, built from scratch to the client\'s design: desktop-style interface, store and interactive questionnaire.',

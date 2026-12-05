@@ -28,7 +28,7 @@ export const Projects: React.FC = () => {
       description: t.projects.lukappDesc,
       logoSrc: '/logo-lukapp.png',
       link: 'https://lukapp.app',
-      tags: ['PWA', 'IA'],
+      tags: ['Android', 'PWA', 'IA'],
       bgClass: 'bg-[#18181b]',
       pClass: 'p-1.5',
     },
