@@ -1,9 +1,20 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { useLanguage } from '../context/LanguageContext';
+import { useSmoothScroll } from '../hooks/useSmoothScroll';
+
+/**
+ * Ruta del CV en PDF dentro de public/ (p. ej. '/cv-julian-gonzalez.pdf').
+ * Mientras sea null, el botón lleva a Experiencia; al ponerla, pasa a «Descargar CV».
+ */
+const CV_URL: string | null = null;
+
+const buttonClass =
+  'inline-flex items-center justify-center rounded-full bg-white px-8 py-3.5 text-xs font-bold tracking-widest text-black transition-colors hover:bg-neutral-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black uppercase';
 
 export const AboutMe: React.FC = () => {
   const { t } = useLanguage();
+  const { scrollToSection } = useSmoothScroll();
 
   return (
     <section 
@@ -59,24 +70,26 @@ export const AboutMe: React.FC = () => {
         transition={{ duration: 0.6, delay: 0.5 }}
         className="mt-12"
       >
-        <motion.button
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
-          className="inline-flex items-center justify-center rounded-full bg-white px-8 py-3.5 text-xs font-bold tracking-widest text-black transition-colors hover:bg-neutral-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black uppercase"
-          onClick={() => {
-            const expSection = document.getElementById('experiencia');
-            if (expSection) {
-              const offset = 80;
-              const bodyRect = document.body.getBoundingClientRect().top;
-              const elementRect = expSection.getBoundingClientRect().top;
-              const elementPosition = elementRect - bodyRect;
-              const offsetPosition = elementPosition - offset;
-              window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
-            }
-          }}
-        >
-          {t.about.moreBtn}
-        </motion.button>
+        {CV_URL ? (
+          <motion.a
+            href={CV_URL}
+            download
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            className={buttonClass}
+          >
+            {t.about.cvBtn}
+          </motion.a>
+        ) : (
+          <motion.button
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            className={buttonClass}
+            onClick={(e) => scrollToSection(e, 'experiencia')}
+          >
+            {t.about.moreBtn}
+          </motion.button>
+        )}
       </motion.div>
     </section>
   );

@@ -2,6 +2,8 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { useLanguage } from '../context/LanguageContext';
 import { useSmoothScroll } from '../hooks/useSmoothScroll';
+import { Mail } from 'lucide-react';
+import { CONTACTO, GithubIcon, LinkedinIcon } from './SocialIcons';
 
 export const Hero: React.FC = () => {
   const { t } = useLanguage();
@@ -21,8 +23,11 @@ export const Hero: React.FC = () => {
           className="relative mb-8 h-36 w-36 overflow-hidden rounded-full border border-white/10 bg-neutral-900 shadow-2xl md:h-40 md:w-40"
         >
           <img 
-            src="/picture-profile.webp" 
-            alt="Julian Gonzalez Avatar" 
+            src="/picture-profile.webp"
+            alt="Julian Gonzalez Avatar"
+            width={160}
+            height={160}
+            fetchPriority="high"
             className="h-full w-full object-cover rounded-full"
           />
         </motion.div>
@@ -73,6 +78,34 @@ export const Hero: React.FC = () => {
           >
             {t.hero.contactBtn}
           </motion.a>
+        </motion.div>
+
+        {/* Quick links: lo primero que busca un reclutador */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.6, delay: 0.6 }}
+          className="mt-6 flex items-center gap-2"
+        >
+          {[
+            { name: 'GitHub', url: CONTACTO.github, icon: <GithubIcon className="h-5 w-5" /> },
+            { name: 'LinkedIn', url: CONTACTO.linkedin, icon: <LinkedinIcon className="h-5 w-5" /> },
+            { name: 'Email', url: `mailto:${CONTACTO.email}`, icon: <Mail className="h-5 w-5" strokeWidth={2} /> },
+          ].map((link) => {
+            const isEmail = link.url.startsWith('mailto:');
+            return (
+              <a
+                key={link.name}
+                href={link.url}
+                target={isEmail ? undefined : '_blank'}
+                rel={isEmail ? undefined : 'noopener noreferrer'}
+                aria-label={link.name}
+                className="rounded-full p-2.5 text-neutral-400 transition-colors hover:bg-white/5 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              >
+                {link.icon}
+              </a>
+            );
+          })}
         </motion.div>
       </div>
     </section>

@@ -1,13 +1,38 @@
 import { resolve } from 'node:path'
-import { defineConfig, configDefaults } from 'vitest/config'
+import { defineConfig, configDefaults, type Plugin } from 'vitest/config'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
+
+// sitemap.xml se genera en cada build para que <lastmod> sea siempre la fecha
+// del último despliegue (a mano se quedaba meses atrás).
+const sitemap = (): Plugin => ({
+  name: 'sitemap',
+  apply: 'build',
+  generateBundle() {
+    const hoy = new Date().toISOString().slice(0, 10)
+    this.emitFile({
+      type: 'asset',
+      fileName: 'sitemap.xml',
+      source: `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://juliangonzalez.lat/</loc>
+    <lastmod>${hoy}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+</urlset>
+`,
+    })
+  },
+})
 
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [
     react(),
     tailwindcss(),
+    sitemap(),
   ],
   build: {
     sourcemap: false,

@@ -1,11 +1,18 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { Tablet } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 
 interface Project {
   title: string;
   description: string;
-  logoSrc: string;
+  /** Logo como imagen; sin él se muestra `icon`. */
+  logoSrc?: string;
+  icon?: React.ReactNode;
+  /** Tecnologías usadas. Solo las confirmadas: mejor vacío que inventado. */
+  tags?: string[];
+  /** Etiqueta para proyectos sin enlace público (p. ej. «Proyecto personal»). */
+  badge?: string;
   isPlaceholder?: boolean;
   link?: string;
   bgClass?: string;
@@ -21,6 +28,7 @@ export const Projects: React.FC = () => {
       description: t.projects.lukappDesc,
       logoSrc: '/lukapp-icon-512.png',
       link: 'https://lukapp.app',
+      tags: ['PWA', 'IA'],
       bgClass: 'bg-[#18181b]',
       pClass: 'p-1 rounded-lg',
     },
@@ -29,6 +37,7 @@ export const Projects: React.FC = () => {
       description: t.projects.autosuiteDesc,
       logoSrc: '/logoautosuite.webp',
       link: 'https://autosuite.online/',
+      tags: ['React', 'PHP', 'CSS'],
       bgClass: 'bg-white',
       pClass: 'p-2',
     },
@@ -47,6 +56,14 @@ export const Projects: React.FC = () => {
       link: 'https://monkeymanproject.com',
       bgClass: 'bg-transparent',
       pClass: 'p-0',
+    },
+    {
+      title: t.projects.asistenteTitle,
+      description: t.projects.asistenteDesc,
+      icon: <Tablet className="h-8 w-8 text-white" strokeWidth={1.5} aria-hidden="true" />,
+      tags: ['TypeScript', 'Node.js', 'Kotlin', 'Swift'],
+      badge: t.projects.personal,
+      bgClass: 'bg-neutral-900',
     },
   ];
 
@@ -101,11 +118,19 @@ export const Projects: React.FC = () => {
               <div 
                 className={`relative flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-white/10 ${project.bgClass}`}
               >
-                <img
-                  src={project.logoSrc}
-                  alt={`${project.title} Logo`}
-                  className={`h-full w-full object-contain ${project.pClass}`}
-                />
+                {project.logoSrc ? (
+                  <img
+                    src={project.logoSrc}
+                    alt={`${project.title} Logo`}
+                    width={64}
+                    height={64}
+                    loading="lazy"
+                    decoding="async"
+                    className={`h-full w-full object-contain ${project.pClass ?? ''}`}
+                  />
+                ) : (
+                  project.icon
+                )}
               </div>
 
               {/* Text Info */}
@@ -113,9 +138,26 @@ export const Projects: React.FC = () => {
                 <h3 className="font-display text-lg font-bold tracking-wide text-white">
                   {project.title}
                 </h3>
+                {project.badge && (
+                  <span className="mt-0.5 text-[10px] font-semibold tracking-wider text-neutral-500 uppercase">
+                    {project.badge}
+                  </span>
+                )}
                 <p className="mt-1 line-clamp-3 text-xs leading-relaxed text-neutral-400">
                   {project.description}
                 </p>
+                {project.tags && project.tags.length > 0 && (
+                  <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Tecnologías">
+                    {project.tags.map((tag) => (
+                      <li
+                        key={tag}
+                        className="rounded-full border border-white/10 px-2.5 py-0.5 text-[10px] font-medium tracking-wider text-neutral-400"
+                      >
+                        {tag}
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
             </CardComponent>
           );

@@ -4,7 +4,7 @@ import { useLanguage } from '../context/LanguageContext';
 
 export const Experience: React.FC = () => {
   const { t } = useLanguage();
-  const badges = ['React Native', 'PHP', 'CSS', 'Docker', 'GitHub'];
+  const badges = ['React', 'React Native', 'TypeScript', 'PHP', 'Node.js', 'Tailwind CSS', 'Kotlin', 'Docker', 'Git / GitHub'];
 
   return (
     <section 
@@ -64,10 +64,16 @@ export const Experience: React.FC = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-100px' }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="mt-6 space-y-4 text-xs leading-relaxed text-neutral-400 sm:text-sm"
+          className="mt-6 text-xs leading-relaxed text-neutral-400 sm:text-sm"
         >
-          <p>{t.experience.p1}</p>
-          <p>{t.experience.p2}</p>
+          <ul className="space-y-3">
+            {t.experience.points.map((point) => (
+              <li key={point} className="flex gap-3">
+                <span aria-hidden="true" className="mt-[0.55em] h-1 w-1 shrink-0 rounded-full bg-neutral-500" />
+                <span>{point}</span>
+              </li>
+            ))}
+          </ul>
         </motion.div>
 
         {/* Tech Badges */}
