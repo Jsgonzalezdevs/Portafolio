@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { estado, hora, ahoraEnBogota } from './horario';
 import { mensaje, enlaceWhatsApp } from './whatsapp';
-import { formatoPesos, jsonLd } from '../data/negocio';
+import { jsonLd } from '../data/negocio';
 
 // Bogotá es UTC-5 todo el año (sin horario de verano).
 const bogota = (iso: string) => new Date(`${iso}-05:00`);
@@ -19,19 +19,19 @@ describe('horario', () => {
   });
 
   it('abierto un lunes en la mañana', () => {
-    expect(estado(bogota('2026-12-07T09:00:00'))).toMatchObject({ abierto: true, detalle: 'Cierra a las 12:00 m.' });
+    expect(estado(bogota('2026-12-07T09:00:00'))).toMatchObject({ abierto: true, detalle: 'Cierra a las 5:00 p. m.' });
   });
 
-  it('cerrado al mediodía, abre hoy en la tarde', () => {
-    expect(estado(bogota('2026-12-07T12:30:00'))).toMatchObject({ abierto: false, detalle: 'Abre hoy a las 2:00 p. m.' });
+  it('cerrado temprano, abre hoy a las 8', () => {
+    expect(estado(bogota('2026-12-07T07:30:00'))).toMatchObject({ abierto: false, detalle: 'Abre hoy a las 8:00 a. m.' });
   });
 
-  it('viernes en la noche abre mañana sábado a las 8', () => {
-    expect(estado(bogota('2026-12-11T19:00:00')).detalle).toBe('Abre mañana a las 8:00 a. m.');
+  it('viernes en la noche abre mañana sábado a las 9', () => {
+    expect(estado(bogota('2026-12-11T19:00:00')).detalle).toBe('Abre mañana a las 9:00 a. m.');
   });
 
-  it('sábado después de las 3 abre el lunes', () => {
-    expect(estado(bogota('2026-12-12T15:00:00')).detalle).toBe('Abre el lunes a las 7:00 a. m.');
+  it('sábado después de las 12 abre el lunes', () => {
+    expect(estado(bogota('2026-12-12T12:30:00')).detalle).toBe('Abre el lunes a las 8:00 a. m.');
   });
 });
 
@@ -50,14 +50,10 @@ describe('WhatsApp', () => {
 });
 
 describe('negocio', () => {
-  it('formatea pesos con punto de miles', () => {
-    expect(formatoPesos(200000)).toBe('$200.000');
-  });
-
   it('JSON-LD AutoRepair con el horario real', () => {
     const ld = jsonLd();
     expect(ld['@type']).toBe('AutoRepair');
-    expect(ld.openingHoursSpecification).toHaveLength(11);
+    expect(ld.openingHoursSpecification).toHaveLength(6);
     expect(ld.geo.latitude).toBeCloseTo(4.4443, 3);
   });
 });

@@ -854,11 +854,6 @@ h3.titulo {
   font-size: var(--t-l);
   color: var(--plata);
 }
-.servicios__nota {
-  padding-block: var(--e-5) var(--e-7);
-  font-size: var(--t-s);
-  color: var(--plata-tenue);
-}
 
 .servicio {
   padding-block: var(--seccion);
@@ -1942,10 +1937,6 @@ h3.titulo {
 .horario .franja {
   display: block;
   white-space: nowrap;
-}
-.servicios__nota {
-  padding-block: var(--e-7) 0;
-  color: var(--tinta-3);
 }
 @media (min-width: 1024px) {
   .servicios__fila {

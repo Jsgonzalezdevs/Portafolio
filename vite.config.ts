@@ -98,7 +98,7 @@ export default defineConfig({
       input: {
         main: resolve(import.meta.dirname, 'index.html'),
         app: resolve(import.meta.dirname, 'app/index.html'),
-        // Propuesta de sitio para Wilcar (taller en Ibagué): página aparte, bundle propio.
+        // Sitio de Wilcar (taller en Ibagué): página aparte, bundle propio.
         wilcar: resolve(import.meta.dirname, 'wilcar-ibague/index.html'),
       },
     },

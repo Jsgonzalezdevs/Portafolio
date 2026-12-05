@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, MoveHorizontal } from 'lucide-react';
-import { negocio, formatoPesos, type ServicioId } from '../data/negocio';
+import { negocio, type ServicioId } from '../data/negocio';
 import { FOTOS_ESPERADAS, fotos } from '../data/fotos';
 import { prefiereQuieto } from '../lib/navegar';
 import { Rotulo, Titulo } from './Comunes';
@@ -18,12 +18,6 @@ function Ficha({ id, extra }: { id: ServicioId; extra?: { k: string; v: string }
         <dt>Duración</dt>
         <dd>{s.duracion}</dd>
       </div>
-      {negocio.mostrarPrecios && (
-        <div>
-          <dt>Desde*</dt>
-          <dd>{formatoPesos(s.precio)}</dd>
-        </div>
-      )}
       {extra && (
         <div>
           <dt>{extra.k}</dt>
@@ -274,9 +268,6 @@ export function Servicios({ onAgendar }: { onAgendar: Agendar }) {
             <DiagramaAlineacion />
           </div>
         </div>
-        {negocio.mostrarPrecios && (
-          <p className="contenedor servicios__nota">*Precios de referencia. El valor final se confirma al revisar el carro.</p>
-        )}
       </article>
 
     </section>

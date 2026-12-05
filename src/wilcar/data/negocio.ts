@@ -1,9 +1,8 @@
 /**
  * Wilcar Ibagué: ÚNICA fuente de verdad del sitio.
  *
- * Todo lo que se muestra (textos de contacto, horario, servicios, precios,
- * JSON-LD, metadatos) sale de aquí. Lo marcado `porConfirmar` todavía no lo ha
- * validado el taller: no lo trates como dato firme.
+ * Todo lo que se muestra (textos de contacto, horario, servicios, JSON-LD,
+ * metadatos) sale de aquí. Los datos los confirmó el taller.
  *
  * Este archivo lo importa también vite.config.ts (para inyectar SEO y JSON-LD
  * en el HTML), así que no puede importar nada del navegador.
@@ -17,9 +16,6 @@ export interface Servicio {
   /** Texto corto para el JSON-LD y el formulario. */
   resumen: string;
   duracion: string;
-  /** En pesos colombianos. Precio de referencia de 2020. */
-  precio: number;
-  porConfirmar: true;
 }
 
 /** Franja de atención en minutos desde la medianoche (hora de Bogotá). */
@@ -53,11 +49,9 @@ export const negocio = {
     tel: 'tel:+573174368242',
     e164: '+573174368242',
   },
-  /** POR CONFIRMAR que el número tenga WhatsApp. */
   whatsapp: {
     numero: '573174368242',
     url: 'https://wa.me/573174368242',
-    porConfirmar: true,
   },
   correo: 'wilcar_ibague@outlook.com',
   redes: {
@@ -67,25 +61,21 @@ export const negocio = {
   googleMaps: 'https://maps.google.com/?cid=6209040803698132426',
 
   /**
-   * POR CONFIRMAR. Índice = día de la semana de JavaScript (0 = domingo).
-   * Un día sin franjas está cerrado.
+   * El mismo de la ficha de Google Maps (confirmado por el taller).
+   * Índice = día de la semana de JavaScript (0 = domingo). Un día sin franjas está cerrado.
+   * No se publican precios: dependen de cada carro.
    */
   horario: {
-    porConfirmar: true,
     dias: [
       [],
-      [{ abre: h(7), cierra: h(12) }, { abre: h(14), cierra: h(18) }],
-      [{ abre: h(7), cierra: h(12) }, { abre: h(14), cierra: h(18) }],
-      [{ abre: h(7), cierra: h(12) }, { abre: h(14), cierra: h(18) }],
-      [{ abre: h(7), cierra: h(12) }, { abre: h(14), cierra: h(18) }],
-      [{ abre: h(7), cierra: h(12) }, { abre: h(14), cierra: h(18) }],
-      [{ abre: h(8), cierra: h(15) }],
+      [{ abre: h(8), cierra: h(17) }],
+      [{ abre: h(8), cierra: h(17) }],
+      [{ abre: h(8), cierra: h(17) }],
+      [{ abre: h(8), cierra: h(17) }],
+      [{ abre: h(8), cierra: h(17) }],
+      [{ abre: h(9), cierra: h(12) }],
     ] as Franja[][],
   },
-
-  /** Precios de referencia de 2020, POR CONFIRMAR. */
-  mostrarPrecios: true,
-  anioPrecios: 2020,
 
   servicios: [
     {
@@ -93,24 +83,18 @@ export const negocio = {
       nombre: 'Latonería y pintura',
       resumen: 'Latonería con saca-tocos y pintura en cabina presurizada.',
       duracion: '2 días aprox.',
-      precio: 200_000,
-      porConfirmar: true,
     },
     {
       id: 'escaner',
       nombre: 'Escáner',
       resumen: 'Diagnóstico electrónico con escáner.',
       duracion: '30 min',
-      precio: 70_000,
-      porConfirmar: true,
     },
     {
       id: 'alineacion',
       nombre: 'Alineación y balanceo',
       resumen: 'Alineación de dirección y balanceo de llantas.',
       duracion: '30 min',
-      precio: 65_000,
-      porConfirmar: true,
     },
   ] satisfies Servicio[],
 
@@ -136,22 +120,18 @@ export const negocio = {
     descripcion:
       'Taller automotriz en Ibagué, Av. Ambalá (San Simón Parte Baja). Latonería y pintura en cabina presurizada, escáner y alineación y balanceo para todo tipo de carros.',
     ogImagen: 'https://juliangonzalez.lat/wilcar/og-wilcar.jpg',
-    /** Mientras sea una propuesta en el dominio del portafolio, quizá convenga `false`. */
     indexar: true,
   },
 
   /** Línea del footer. Para quitarla: `mostrar: false`. */
   credito: {
     mostrar: true,
-    texto: 'Propuesta de diseño · proyecto de portafolio de Julián',
+    texto: 'Diseño y desarrollo: Julián González',
     url: 'https://juliangonzalez.lat/',
   },
 } as const;
 
 export const DIAS = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'] as const;
-
-export const formatoPesos = (valor: number) =>
-  '$' + valor.toLocaleString('es-CO', { maximumFractionDigits: 0 }).replace(/,/g, '.');
 
 /** JSON-LD de tipo AutoRepair. Solo datos reales del archivo. */
 export function jsonLd() {
@@ -195,7 +175,6 @@ export function jsonLd() {
       itemListElement: negocio.servicios.map((s) => ({
         '@type': 'Offer',
         itemOffered: { '@type': 'Service', name: s.nombre, description: s.resumen },
-        ...(negocio.mostrarPrecios ? { price: s.precio, priceCurrency: 'COP' } : {}),
       })),
     },
   };

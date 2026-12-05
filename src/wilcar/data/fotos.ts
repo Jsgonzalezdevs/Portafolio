@@ -17,9 +17,8 @@ export interface FotoReal {
 }
 
 /**
- * Fotos tomadas de la ficha de Wilcar en Google Maps (subidas por el taller / sus
- * clientes). POR CONFIRMAR con Wilcar que se pueden usar; reemplazar por fotos
- * propias en alta cuando las manden.
+ * Fotos del propio taller, tomadas de su ficha en Google Maps (uso autorizado
+ * por Wilcar). Si mandan fotos nuevas en alta, se reemplazan aquí.
  */
 export const fotos: Partial<Record<string, FotoReal>> = {
   'hero-fachada': { anchos: [640, 1200], alto: 1500, alt: 'Fachada de Wilcar con su aviso, el mural de servicios y la entrada al taller' },
