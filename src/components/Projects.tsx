@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Tablet, Wine } from 'lucide-react';
+import { Tablet } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 
 interface Project {
@@ -26,11 +26,11 @@ export const Projects: React.FC = () => {
     {
       title: 'LukApp',
       description: t.projects.lukappDesc,
-      logoSrc: '/lukapp-icon-512.png',
+      logoSrc: '/logo-lukapp.png',
       link: 'https://lukapp.app',
       tags: ['PWA', 'IA'],
       bgClass: 'bg-[#18181b]',
-      pClass: 'p-1 rounded-lg',
+      pClass: 'p-1.5',
     },
     {
       title: 'AutoSuite',
@@ -62,10 +62,11 @@ export const Projects: React.FC = () => {
     {
       title: 'Fábrica de Licores del Tolima',
       description: t.projects.licoresDesc,
-      icon: <Wine className="h-8 w-8 text-white" strokeWidth={1.5} aria-hidden="true" />,
+      logoSrc: '/logo-flt.png',
       link: 'https://www.fabricadelicoresdeltolima.com/',
       tags: ['WordPress'],
       bgClass: 'bg-neutral-900',
+      pClass: 'p-1',
     },
     {
       title: t.projects.asistenteTitle,
