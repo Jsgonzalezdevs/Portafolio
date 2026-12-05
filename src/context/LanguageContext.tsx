@@ -2,6 +2,14 @@ import React, { createContext, useContext, useState, useEffect } from 'react';
 
 export type Language = 'es' | 'en';
 
+/** Una entrada de la línea de tiempo (trabajo o formación). */
+export interface TimelineEntry {
+  org: string;
+  role: string;
+  date?: string;
+  points: string[];
+}
+
 interface Translations {
   navbar: {
     about: string;
@@ -25,9 +33,10 @@ interface Translations {
   experience: {
     title: string;
     subtitle: string;
-    role: string;
-    date: string;
-    points: string[];
+    entries: TimelineEntry[];
+    educationTitle: string;
+    education: TimelineEntry[];
+    stackTitle: string;
   };
   projects: {
     title: string;
@@ -70,36 +79,86 @@ const translations: Record<Language, Translations> = {
     },
     hero: {
       role: 'Software Developer',
-      description: 'Técnico en sistemas apasionado por la tecnología, programación y ciberseguridad. Desarrollador Full Stack.',
+      description: 'Desarrollador Full Stack freelance. Creo sitios web y aplicaciones a la medida para negocios y emprendedores.',
       contactBtn: 'Contáctame',
     },
     about: {
       title: 'SOBRE MI',
       subtitle: 'E X P L O R A &nbsp; A H O R A',
-      p1: 'Como desarrollador de software apasionado, combino la lógica de la programación con una base sólida en diseño gráfico, lo que me permite crear interfaces intuitivas y visualmente impactantes. Actualmente enfocado en el desarrollo web, mi experiencia se centra en React, PHP y CSS, donde fusiono la funcionalidad con una visión estética orientada al usuario.',
-      p2: 'Con el objetivo de crear soluciones elegantes, navego en el mundo del desarrollo de software con curiosidad constante. Mi camino consiste en transformar conceptos en código, construyendo experiencias de usuario fluidas y desafiando los límites de lo que es posible mediante una ejecución técnica precisa y un enfoque creativo.',
+      p1: 'Soy desarrollador Full Stack y Técnico en Sistemas del SENA. Programo desde 2025 y en ese tiempo he llevado productos reales de principio a fin: diseño de la interfaz, base de datos, despliegue y app móvil.',
+      p2: 'Trabajo como freelance con negocios y emprendedores que necesitan una web o una aplicación a la medida. Me gusta construir herramientas sencillas e intuitivas, que se entiendan desde el primer uso, y seguir acompañando cada proyecto después de lanzarlo.',
       moreBtn: 'Más Sobre Mi',
       cvBtn: 'Descargar CV',
     },
     experience: {
       title: 'EXPERIENCIA',
       subtitle: 'E X P L O R A &nbsp; A H O R A',
-      role: 'Desarrollador de Software',
-      date: '2026 - PRESENTE',
-      points: [
-        'Lidero el desarrollo de AutoSuite, plataforma para la gestión automatizada de talleres de mecánica y pintura.',
-        'Desarrollo los módulos de inventario, órdenes de servicio y roles de usuario, con interfaces en React pensadas para el flujo real del taller.',
-        'Construyo la lógica del servidor en PHP y mantengo una capa visual coherente con CSS y componentes reutilizables.',
-        'Trabajo con arquitectura basada en componentes, control de versiones en GitHub y entornos con Docker.',
+      entries: [
+        {
+          org: 'AutoSuite',
+          role: 'Fundador y desarrollador',
+          date: 'ENE 2026 – PRESENTE',
+          points: [
+            'Creé y desarrollo yo solo AutoSuite, una plataforma para gestionar talleres de mecánica y pintura: inventario, órdenes de servicio y roles de usuario.',
+            'Tiene versión web y app móvil, pensadas para que el taller la use sin capacitación: sencilla, intuitiva y completa.',
+            'Hecha con React y Supabase (PostgreSQL), desplegada en Vercel.',
+            'En producción con su primer cliente: Wilcar, en Ibagué.',
+          ],
+        },
+        {
+          org: 'Fábrica de Licores del Tolima',
+          role: 'Rediseño y administración web',
+          date: 'SEP 2026 – PRESENTE',
+          points: [
+            'Rediseñé el sitio web existente y me encargo de su administración y mantenimiento.',
+          ],
+        },
+        {
+          org: 'LukApp',
+          role: 'Fundador y desarrollador',
+          date: 'AGO 2026 – PRESENTE',
+          points: [
+            'Aplicación de finanzas personales con asistencia de IA y comandos de voz.',
+          ],
+        },
+        {
+          org: 'Freelance',
+          role: 'Desarrollador web',
+          date: '2026',
+          points: [
+            'World Business Services (jun – jul 2026): sitio completo en React, con base de datos y panel de superadministrador.',
+            'Monkey Man Project: sitio hecho desde cero, fiel al diseño del cliente, con tienda y cuestionario interactivo.',
+          ],
+        },
       ],
+      educationTitle: 'FORMACIÓN',
+      education: [
+        {
+          org: 'SENA',
+          role: 'Técnico en Sistemas',
+          date: 'ENE 2023 – NOV 2024',
+          points: ['Cursado a la par del bachillerato.'],
+        },
+        {
+          org: 'Platzi',
+          role: 'Cursos de desarrollo de software',
+          points: [],
+        },
+        {
+          org: 'Inglés',
+          role: 'Nivel B1',
+          points: [],
+        },
+      ],
+      stackTitle: 'TECNOLOGÍAS',
     },
     projects: {
       title: 'PROYECTOS',
       subtitle: 'E X P L O R A &nbsp; P R O Y E C T O S',
       lukappDesc: 'Plataforma SaaS de finanzas personales asistida por IA, comandos de voz y analítica en tiempo real.',
-      autosuiteDesc: 'Plataforma integral diseñada para la gestión automatizada de talleres automotrices, optimizando el control de inventarios, órdenes de servicio y roles de usuario.',
+      autosuiteDesc: 'Plataforma web y app móvil para gestionar talleres automotrices: inventario, órdenes de servicio y roles de usuario. En producción.',
       wbsDesc: 'Proveedor líder de equipos médicos de alta calidad: bombas de infusión, monitores de pacientes, desfibriladores y sistemas de soporte vital en Colombia.',
-      monkeymanDesc: 'Experiencia digital interactiva y portafolio para un estudio creativo, con una interfaz web innovadora estilo sistema operativo de escritorio.',
+      monkeymanDesc: 'Sitio para un estudio creativo, hecho desde cero según el diseño del cliente: interfaz estilo escritorio, tienda y cuestionario interactivo.',
       asistenteTitle: 'Asistente Mac + Tablet',
       asistenteDesc: 'Asistente de voz y panel para tablet Android conectado a un agente en la Mac: agenda, alarmas, clima, música y chat con IA, y sigue funcionando sin conexión.',
       personal: 'Proyecto personal',
@@ -109,7 +168,7 @@ const translations: Record<Language, Translations> = {
     contact: {
       title: 'CONTACTO',
       subtitle: 'H A B L E M O S',
-      intro: '¿Tienes un proyecto o una vacante? Escríbeme y te respondo pronto.',
+      intro: '¿Tienes una idea o un negocio que necesita una web o una app? Escríbeme y la hacemos realidad.',
       name: 'Tu nombre',
       message: 'Tu mensaje',
       send: 'Enviar por correo',
@@ -132,36 +191,86 @@ const translations: Record<Language, Translations> = {
     },
     hero: {
       role: 'Software Developer',
-      description: 'Systems technician passionate about technology, programming, and cybersecurity. Full Stack Developer.',
+      description: 'Freelance Full Stack developer. I build custom websites and apps for businesses and entrepreneurs.',
       contactBtn: 'Contact Me',
     },
     about: {
       title: 'ABOUT ME',
       subtitle: 'E X P L O R E &nbsp; N O W',
-      p1: 'As a passionate software developer, I blend programming logic with a solid background in graphic design, allowing me to build intuitive and visually compelling user interfaces. Currently focused on web development, my core expertise centers on React, PHP, and CSS, merging functional architecture with an aesthetic user-centered design approach.',
-      p2: 'Driven by the desire to build elegant solutions, I navigate the world of software development with relentless curiosity. My journey is about translating ideas into code, creating seamless user experiences, and pushing the boundaries of what is possible through precise technical execution and creative problem-solving.',
+      p1: 'I am a Full Stack developer and a Systems Technician trained at SENA. I have been programming since 2025, and in that time I have taken real products from start to finish: interface design, database, deployment and mobile app.',
+      p2: 'I work as a freelancer with businesses and entrepreneurs who need a custom website or app. I like building simple, intuitive tools that make sense from the first use, and I keep supporting each project after launch.',
       moreBtn: 'More About Me',
       cvBtn: 'Download CV',
     },
     experience: {
       title: 'EXPERIENCE',
       subtitle: 'E X P L O R E &nbsp; N O W',
-      role: 'Software Developer',
-      date: '2026 - PRESENT',
-      points: [
-        'Lead the development of AutoSuite, a platform for the automated management of mechanic and paint workshops.',
-        'Build the inventory, service order and user role modules, with React interfaces designed around the real workshop workflow.',
-        'Write the server-side logic in PHP and keep a consistent visual layer with CSS and reusable components.',
-        'Work with component-based architecture, version control on GitHub and Docker environments.',
+      entries: [
+        {
+          org: 'AutoSuite',
+          role: 'Founder & developer',
+          date: 'JAN 2026 – PRESENT',
+          points: [
+            'Created and single-handedly develop AutoSuite, a platform for running mechanic and paint workshops: inventory, service orders and user roles.',
+            'Web version and mobile app, designed so a workshop can use it without training: simple, intuitive and complete.',
+            'Built with React and Supabase (PostgreSQL), deployed on Vercel.',
+            'In production with its first client: Wilcar, in Ibagué.',
+          ],
+        },
+        {
+          org: 'Fábrica de Licores del Tolima',
+          role: 'Website redesign & administration',
+          date: 'SEP 2026 – PRESENT',
+          points: [
+            'Redesigned the existing website and handle its administration and maintenance.',
+          ],
+        },
+        {
+          org: 'LukApp',
+          role: 'Founder & developer',
+          date: 'AUG 2026 – PRESENT',
+          points: [
+            'Personal finance app with AI assistance and voice commands.',
+          ],
+        },
+        {
+          org: 'Freelance',
+          role: 'Web developer',
+          date: '2026',
+          points: [
+            'World Business Services (Jun – Jul 2026): full website in React, with a database and a super-admin panel.',
+            'Monkey Man Project: website built from scratch, true to the client\'s design, with a store and an interactive questionnaire.',
+          ],
+        },
       ],
+      educationTitle: 'EDUCATION',
+      education: [
+        {
+          org: 'SENA',
+          role: 'Systems Technician',
+          date: 'JAN 2023 – NOV 2024',
+          points: ['Completed alongside high school.'],
+        },
+        {
+          org: 'Platzi',
+          role: 'Software development courses',
+          points: [],
+        },
+        {
+          org: 'English',
+          role: 'B1 level',
+          points: [],
+        },
+      ],
+      stackTitle: 'TECH STACK',
     },
     projects: {
       title: 'PROJECTS',
       subtitle: 'E X P L O R E &nbsp; P R O J E C T S',
       lukappDesc: 'AI-powered personal finance SaaS platform featuring voice command logging and real-time insights.',
-      autosuiteDesc: 'Comprehensive platform designed for the automated management of automotive workshops, optimizing inventory control, service orders, and user roles.',
+      autosuiteDesc: 'Web platform and mobile app for running automotive workshops: inventory, service orders and user roles. In production.',
       wbsDesc: 'Leading provider of high-quality medical equipment: infusion pumps, patient monitors, defibrillators, and life support systems in Colombia.',
-      monkeymanDesc: 'Interactive digital experience and portfolio for a creative studio, featuring an innovative desktop OS style web interface.',
+      monkeymanDesc: 'Website for a creative studio, built from scratch to the client\'s design: desktop-style interface, store and interactive questionnaire.',
       asistenteTitle: 'Mac + Tablet Assistant',
       asistenteDesc: 'Voice assistant and dashboard for an Android tablet, backed by an agent running on the Mac: calendar, alarms, weather, music and AI chat, and it keeps working offline.',
       personal: 'Personal project',
@@ -171,7 +280,7 @@ const translations: Record<Language, Translations> = {
     contact: {
       title: 'CONTACT',
       subtitle: "L E T ' S &nbsp; T A L K",
-      intro: 'Have a project or an opening? Send me a message and I will get back to you soon.',
+      intro: 'Have an idea or a business that needs a website or an app? Send me a message and let\'s build it.',
       name: 'Your name',
       message: 'Your message',
       send: 'Send by email',

@@ -3,7 +3,7 @@ import React from 'react';
 /** Datos de contacto: una sola fuente para el Hero, Contacto y el pie de página. */
 export const CONTACTO = {
   email: 'Jsgonzalezdevs@gmail.com',
-  github: 'https://github.com/S4NS1605',
+  github: 'https://github.com/Jsgonzalezdevs',
   linkedin: 'https://www.linkedin.com/in/julian-gonzalez-299a81410/',
   instagram: 'https://www.instagram.com/juliangon16/',
   whatsapp: 'https://wa.me/573187865403',
