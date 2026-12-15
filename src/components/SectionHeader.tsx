@@ -1,25 +1,53 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 
-/** Título + subtítulo espaciado, igual que en el resto de secciones. */
-export const SectionHeader: React.FC<{ title: string; subtitle: string }> = ({ title, subtitle }) => (
-  <div className="mb-16 flex flex-col items-center text-center">
-    <motion.h2
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-100px' }}
-      transition={{ duration: 0.6 }}
-      className="font-display text-4xl font-extrabold tracking-widest text-white sm:text-5xl uppercase"
-    >
-      {title}
-    </motion.h2>
-    <motion.span
-      initial={{ opacity: 0 }}
-      whileInView={{ opacity: 1 }}
-      viewport={{ once: true, margin: '-100px' }}
-      transition={{ duration: 0.8, delay: 0.2 }}
-      className="mt-2 text-xs font-bold tracking-[0.5em] text-gradient uppercase"
-      dangerouslySetInnerHTML={{ __html: subtitle }}
-    />
-  </div>
-);
+/** «E X P L O R A &nbsp; A H O R A» → «EXPLORA AHORA». */
+export const limpiarSubtitulo = (subtitle: string) =>
+  subtitle
+    .split('&nbsp;')
+    .map((parte) => parte.replace(/\s+/g, ''))
+    .filter(Boolean)
+    .join(' ');
+
+interface Props {
+  title: string;
+  /** Ya no se muestra; se deja para no tocar a quien lo pasa. */
+  subtitle?: string;
+  align?: 'left' | 'center';
+}
+
+/**
+ * Encabezado de sección: un titular grande cuyas palabras suben desde detrás
+ * de una máscara. Sin etiqueta encima: las del tipo «E X P L O R A» se veían
+ * de plantilla.
+ */
+export const SectionHeader: React.FC<Props> = ({ title, align = 'left' }) => {
+  const palabras = title.split(' ');
+  const centrado = align === 'center';
+
+  return (
+    <div className={`mb-14 flex flex-col md:mb-20 ${centrado ? 'items-center text-center' : 'items-start text-left'}`}>
+      {/* El disparador es el h2: cada palabra empieza recortada por su máscara,
+          así que observarla a ella sola nunca la daría por visible. */}
+      <motion.h2
+        initial="oculto"
+        whileInView="visible"
+        viewport={{ once: true, margin: '-80px' }}
+        className="font-display text-5xl leading-[0.95] font-extrabold tracking-tight text-white sm:text-6xl md:text-7xl uppercase"
+      >
+        {palabras.map((palabra, i) => (
+          <span key={`${palabra}-${i}`} className="inline-block overflow-hidden pb-[0.08em] align-bottom">
+            <motion.span
+              className="inline-block"
+              variants={{ oculto: { y: '110%' }, visible: { y: '0%' } }}
+              transition={{ duration: 0.9, delay: 0.08 * i, ease: [0.22, 1, 0.36, 1] }}
+            >
+              {palabra}
+            </motion.span>
+            {i < palabras.length - 1 && '\u00a0'}
+          </span>
+        ))}
+      </motion.h2>
+    </div>
+  );
+};

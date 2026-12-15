@@ -14,6 +14,9 @@ import { Services } from './components/Services';
 import { Process } from './components/Process';
 import { WhatsappButton } from './components/WhatsappButton';
 import { Footer } from './components/Footer';
+import { Marquee, ServicesMarquee } from './components/Marquee';
+import { badges } from './components/Experience';
+import { iniciarDesplazamiento } from './lib/desplazamiento';
 
 // Páginas personales: cada una en su propio bundle, para que quien visita el
 // portafolio no descargue su código ni sus estilos.
@@ -27,32 +30,46 @@ const Portfolio: React.FC = () => {
     registrarVisita();
   }, []);
 
+  // Desplazamiento suave (Lenis), solo sin «reducir movimiento».
+  useEffect(() => {
+    let limpiar: (() => void) | undefined;
+    let cancelado = false;
+    iniciarDesplazamiento().then((fn) => {
+      if (cancelado) fn();
+      else limpiar = fn;
+    });
+    return () => {
+      cancelado = true;
+      limpiar?.();
+    };
+  }, []);
+
   return (
     <LanguageProvider>
       {/* reducedMotion="user": con «Reducir movimiento» activado en el sistema,
           framer-motion deja de animar transformaciones (solo opacidad). */}
       <MotionConfig reducedMotion="user">
-        <div className="relative min-h-screen bg-transparent text-white selection:bg-white/25 selection:text-white">
+        <div className="relative min-h-screen bg-transparent text-white">
           {/* 3D Undulating Waves Background */}
           <WavesBackground />
 
-          {/* Sticky Navbar */}
           <Navbar />
 
-          {/* Main Content Layout */}
-          <main className="relative z-10 mx-auto max-w-5xl">
-            {/* Orden pensado para un cliente: qué haces, qué has hecho, cómo trabajas, quién eres. */}
+          <main className="relative z-10">
+            {/* Orden pensado para un cliente: quién eres, qué has hecho, qué haces,
+                cómo trabajas, y luego la historia completa. */}
             <Hero />
+            <Marquee items={badges} label="Tecnologías" />
             <Highlights />
-            <Services />
             <Projects />
+            <ServicesMarquee />
+            <Services />
             <Process />
             <AboutMe />
             <Experience />
             <Contact />
           </main>
 
-          {/* Footer / Social links */}
           <Footer />
 
           <WhatsappButton />

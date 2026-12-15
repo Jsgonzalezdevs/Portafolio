@@ -3,13 +3,19 @@
 @theme {
   --font-sans: 'Plus Jakarta Sans', 'Outfit', ui-sans-serif, system-ui, sans-serif;
   --font-display: 'Outfit', sans-serif;
-  
+
   --color-bg-dark: #000000;
   --color-text-light: #ffffff;
   --color-text-muted: #9ca3af;
   --color-text-dim: #6b7280;
   --color-border-dark: #1f2937;
   --color-border-muted: #374151;
+
+  /* Acento del portafolio: el mismo degradado que ya usaban los subtítulos,
+     ahora como sistema (texto, bordes, brillos). */
+  --color-sol: #ff7e5f;
+  --color-durazno: #feb47b;
+  --color-violeta: #8643ff;
 
   /* Finance tool. A monochrome palette cannot encode sign, so these carry
      direction — always paired with an icon or +/− so colour is never the only
@@ -18,10 +24,31 @@
   --color-fin-in: #34d399;
   --color-fin-out: #fb7185;
   --color-fin-warn: #fbbf24;
+
+  --animate-marquesina: marquesina 38s linear infinite;
+  --animate-degradado: degradado 8s ease infinite;
+  --animate-girar: girar 9s linear infinite;
+  --animate-latido: latido 2.2s ease-out infinite;
+}
+
+@keyframes marquesina {
+  to { transform: translateX(-50%); }
+}
+@keyframes degradado {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+@keyframes girar {
+  to { transform: rotate(360deg); }
+}
+@keyframes latido {
+  0% { transform: scale(1); opacity: 0.7; }
+  80%, 100% { transform: scale(2.6); opacity: 0; }
 }
 
 :root {
   color-scheme: dark;
+  --degradado: linear-gradient(120deg, #ff7e5f 0%, #feb47b 35%, #c084fc 70%, #8643ff 100%);
 }
 
 body {
@@ -33,11 +60,72 @@ body {
   padding: 0;
 }
 
-/* Custom styles for animations and details */
+/* Texto con el degradado del portafolio; se mueve despacio. */
 .text-gradient {
-  background: linear-gradient(135deg, #ff7e5f 0%, #feb47b 50%, #8643ff 100%);
+  background: var(--degradado);
+  background-size: 200% 200%;
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
+  animation: var(--animate-degradado);
+}
+
+/* Texto hueco (solo contorno) para los titulares gigantes. */
+.texto-hueco {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.28);
+}
+
+/* Borde con degradado que gira detrás de un elemento redondo (avatar). */
+.anillo {
+  background: conic-gradient(from 0deg, #ff7e5f, #feb47b, #c084fc, #8643ff, #ff7e5f);
+}
+
+/* Tarjeta con luz que sigue al puntero: el componente escribe --mx / --my. */
+.spotlight {
+  position: relative;
+  isolation: isolate;
+}
+.spotlight::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(254, 180, 123, 0.55), rgba(134, 67, 255, 0.25) 40%, transparent 70%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+.spotlight::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.06), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+  z-index: -1;
+}
+.spotlight:hover::before,
+.spotlight:hover::after,
+.spotlight:focus-visible::before,
+.spotlight:focus-visible::after {
+  opacity: 1;
+}
+
+/* Marquesina: dos copias idénticas; al llegar a -50 % vuelve sin salto. */
+.marquesina {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+.marquesina:hover .marquesina__pista {
+  animation-play-state: paused;
 }
 
 /* Custom scrollbar */
@@ -55,13 +143,26 @@ body {
   background: #555555;
 }
 
+/* Sin Lenis (reducir movimiento o antes de que cargue) el navegador hace el
+   desplazamiento suave; con Lenis, Lenis pone `html.lenis` y esto se anula. */
 html {
   scroll-behavior: smooth;
+}
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+section[id] {
+  scroll-margin-top: 96px;
 }
 
 /* Selection styling */
 ::selection {
-  background-color: rgba(255, 255, 255, 0.2);
+  background-color: rgba(254, 180, 123, 0.35);
   color: #ffffff;
 }
 
@@ -69,4 +170,14 @@ html {
 button:focus-visible, a:focus-visible {
   outline: 2px solid #ffffff;
   outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .text-gradient,
+  .animate-marquesina,
+  .animate-girar,
+  .animate-latido,
+  .animate-degradado {
+    animation: none !important;
+  }
 }

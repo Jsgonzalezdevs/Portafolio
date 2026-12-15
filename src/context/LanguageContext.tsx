@@ -16,12 +16,22 @@ interface Translations {
     services: string;
     contact: string;
     menu: string;
-    login: string;
+    projects: string;
+    experience: string;
   };
   hero: {
     role: string;
     description: string;
     contactBtn: string;
+    /** Insignia de disponibilidad sobre el titular. */
+    available: string;
+    location: string;
+    /** Titular: «Creo [palabra que rota] para negocios…». */
+    headlineStart: string;
+    rotating: string[];
+    headlineEnd: string;
+    projectsBtn: string;
+    scroll: string;
   };
   about: {
     title: string;
@@ -53,6 +63,10 @@ interface Translations {
     personal: string;
     proximamenteTitle: string;
     proximamenteDesc: string;
+    view: string;
+    privateNote: string;
+    /** Texto alternativo de las capturas: «Captura de AutoSuite». */
+    screenshot: string;
   };
   highlights: { value: string; label: string }[];
   services: {
@@ -97,12 +111,20 @@ const translations: Record<Language, Translations> = {
       services: 'Servicios',
       contact: 'Contacto',
       menu: 'Abrir menú de navegación',
-      login: 'LukApp — Finanzas',
+      projects: 'Proyectos',
+      experience: 'Experiencia',
     },
     hero: {
       role: 'Software Developer',
       description: 'Desarrollador Full Stack freelance. Creo sitios web y aplicaciones a la medida para negocios y emprendedores.',
       contactBtn: 'Contáctame',
+      available: 'Disponible para nuevos proyectos',
+      location: 'Ibagué, Colombia',
+      headlineStart: 'Creo',
+      rotating: ['páginas web', 'apps móviles', 'sistemas a la medida', 'sitios WordPress'],
+      headlineEnd: 'para negocios y emprendedores.',
+      projectsBtn: 'Ver proyectos',
+      scroll: 'Desliza',
     },
     about: {
       title: 'SOBRE MI',
@@ -194,6 +216,9 @@ const translations: Record<Language, Translations> = {
       personal: 'Proyecto personal',
       proximamenteTitle: 'Próximamente',
       proximamenteDesc: 'Nuevos proyectos y soluciones en desarrollo. Próximamente se añadirán más detalles.',
+      view: 'Ver proyecto',
+      privateNote: 'Sin enlace público',
+      screenshot: 'Captura de',
     },
     highlights: [
       { value: '4.º', label: 'de 52 empresas en Pijaotech' },
@@ -249,12 +274,20 @@ const translations: Record<Language, Translations> = {
       services: 'Services',
       contact: 'Contact',
       menu: 'Open navigation menu',
-      login: 'LukApp — Finance',
+      projects: 'Projects',
+      experience: 'Experience',
     },
     hero: {
       role: 'Software Developer',
       description: 'Freelance Full Stack developer. I build custom websites and apps for businesses and entrepreneurs.',
       contactBtn: 'Contact Me',
+      available: 'Available for new projects',
+      location: 'Ibagué, Colombia',
+      headlineStart: 'I build',
+      rotating: ['websites', 'mobile apps', 'custom systems', 'WordPress sites'],
+      headlineEnd: 'for businesses and entrepreneurs.',
+      projectsBtn: 'See projects',
+      scroll: 'Scroll',
     },
     about: {
       title: 'ABOUT ME',
@@ -346,6 +379,9 @@ const translations: Record<Language, Translations> = {
       personal: 'Personal project',
       proximamenteTitle: 'Coming Soon',
       proximamenteDesc: 'New projects and solutions in development. More details will be added soon.',
+      view: 'View project',
+      privateNote: 'No public link',
+      screenshot: 'Screenshot of',
     },
     highlights: [
       { value: '4th', label: 'of 52 companies at Pijaotech' },

@@ -1,21 +1,20 @@
 import type { MouseEvent } from 'react';
+import { obtenerLenis } from '../lib/desplazamiento';
 
-const HEADER_OFFSET = 80;
+const HEADER_OFFSET = 96;
 
 export const useSmoothScroll = () => {
   const scrollToSection = (e: MouseEvent<HTMLAnchorElement | HTMLButtonElement>, targetId: string) => {
     e.preventDefault();
     const element = document.getElementById(targetId);
-    if (element) {
-      const bodyRect = document.body.getBoundingClientRect().top;
-      const elementRect = element.getBoundingClientRect().top;
-      const elementPosition = elementRect - bodyRect;
-      const offsetPosition = elementPosition - HEADER_OFFSET;
+    if (!element) return;
 
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: 'smooth',
-      });
+    const offsetPosition = element.getBoundingClientRect().top + window.scrollY - HEADER_OFFSET;
+    const lenis = obtenerLenis();
+    if (lenis) {
+      lenis.scrollTo(Math.max(0, offsetPosition), { duration: 1.4 });
+    } else {
+      window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
     }
   };
 

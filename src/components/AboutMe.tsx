@@ -1,7 +1,10 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useRef } from 'react';
+import { motion, useScroll, useTransform, type MotionValue } from 'framer-motion';
+import { ArrowDown, Download } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { useSmoothScroll } from '../hooks/useSmoothScroll';
+import { SectionHeader } from './SectionHeader';
+import { Magnetic } from './Magnetic';
 
 /**
  * Ruta del CV en PDF dentro de public/ (p. ej. '/cv-julian-gonzalez.pdf').
@@ -10,87 +13,75 @@ import { useSmoothScroll } from '../hooks/useSmoothScroll';
 const CV_URL: string | null = null;
 
 const buttonClass =
-  'inline-flex items-center justify-center rounded-full bg-white px-8 py-3.5 text-xs font-bold tracking-widest text-black transition-colors hover:bg-neutral-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black uppercase';
+  'group inline-flex items-center justify-center gap-2 rounded-full bg-white px-8 py-4 text-xs font-bold tracking-widest text-black transition-colors hover:bg-neutral-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black uppercase';
+
+const Palabra: React.FC<{ children: string; progreso: MotionValue<number>; rango: [number, number] }> = ({
+  children,
+  progreso,
+  rango,
+}) => {
+  const opacity = useTransform(progreso, rango, [0.15, 1]);
+  return (
+    <motion.span style={{ opacity }} className="inline">
+      {children}{' '}
+    </motion.span>
+  );
+};
+
+/** Párrafo que se «enciende» palabra por palabra al desplazarse. */
+const TextoRevelado: React.FC<{ texto: string }> = ({ texto }) => {
+  const ref = useRef<HTMLParagraphElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 85%', 'end 45%'] });
+  const palabras = texto.split(' ');
+
+  return (
+    <p ref={ref} className="font-display text-2xl leading-snug font-medium tracking-tight text-white sm:text-3xl md:text-4xl">
+      {palabras.map((palabra, i) => {
+        const inicio = i / palabras.length;
+        return (
+          <Palabra key={`${palabra}-${i}`} progreso={scrollYProgress} rango={[inicio, inicio + 1 / palabras.length]}>
+            {palabra}
+          </Palabra>
+        );
+      })}
+    </p>
+  );
+};
 
 export const AboutMe: React.FC = () => {
   const { t } = useLanguage();
   const { scrollToSection } = useSmoothScroll();
 
   return (
-    <section 
-      id="sobre-mi" 
-      className="mx-auto max-w-4xl px-6 py-20 text-center md:px-12 md:py-28"
-    >
-      {/* Header and Subheader */}
-      <div className="mb-12 flex flex-col items-center">
-        <motion.h2 
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.6 }}
-          className="font-display text-4xl font-extrabold tracking-widest text-white sm:text-5xl uppercase"
-        >
-          {t.about.title}
-        </motion.h2>
-        <motion.span 
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="mt-2 text-xs font-bold tracking-[0.5em] text-gradient uppercase"
-          dangerouslySetInnerHTML={{ __html: t.about.subtitle }}
-        />
-      </div>
+    <section id="sobre-mi" className="mx-auto max-w-6xl px-6 py-24 md:px-12 md:py-36">
+      <SectionHeader title={t.about.title} subtitle={t.about.subtitle} />
 
-      {/* Description Paragraphs */}
-      <div className="mx-auto max-w-2xl space-y-6 text-sm leading-relaxed text-neutral-400 sm:text-base">
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-        >
-          {t.about.p1}
-        </motion.p>
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-        >
-          {t.about.p2}
-        </motion.p>
-      </div>
+      <div className="grid gap-12 lg:grid-cols-[1fr_20rem] lg:gap-20">
+        <TextoRevelado texto={t.about.p1} />
 
-      {/* Solid White Button */}
-      <motion.div 
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: '-100px' }}
-        transition={{ duration: 0.6, delay: 0.5 }}
-        className="mt-12"
-      >
-        {CV_URL ? (
-          <motion.a
-            href={CV_URL}
-            download
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className={buttonClass}
-          >
-            {t.about.cvBtn}
-          </motion.a>
-        ) : (
-          <motion.button
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className={buttonClass}
-            onClick={(e) => scrollToSection(e, 'experiencia')}
-          >
-            {t.about.moreBtn}
-          </motion.button>
-        )}
-      </motion.div>
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-80px' }}
+          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+          className="flex flex-col justify-end gap-8"
+        >
+          <p className="text-sm leading-relaxed text-neutral-400 sm:text-base">{t.about.p2}</p>
+          <Magnetic>
+            {CV_URL ? (
+              <a href={CV_URL} download className={buttonClass}>
+                {t.about.cvBtn}
+                <Download className="h-4 w-4" aria-hidden="true" />
+              </a>
+            ) : (
+              <button className={buttonClass} onClick={(e) => scrollToSection(e, 'experiencia')}>
+                {t.about.moreBtn}
+                <ArrowDown className="h-4 w-4 transition-transform group-hover:translate-y-0.5" aria-hidden="true" />
+              </button>
+            )}
+          </Magnetic>
+        </motion.div>
+      </div>
     </section>
   );
 };
