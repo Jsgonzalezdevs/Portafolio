@@ -76,7 +76,7 @@ export function Footer() {
           <p className="pie__credito">
             {negocio.credito.texto} —{' '}
             <a href={negocio.credito.url} target="_blank" rel="noopener">
-              juliangonzalez.lat
+              {negocio.credito.firma}
             </a>
           </p>
         )}

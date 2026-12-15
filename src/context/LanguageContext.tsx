@@ -101,6 +101,8 @@ interface Translations {
     tagline1: string;
     tagline2: string;
     copyright: string;
+    /** Va antes de la firma «By Julian», que enlaza a la página. */
+    credit: string;
   };
 }
 
@@ -265,7 +267,8 @@ const translations: Record<Language, Translations> = {
     footer: {
       tagline1: 'Julian Gonzalez | Desarrollador de Software & Frontend Designer.',
       tagline2: 'Transformando ideas en soluciones tecnológicas escalables.',
-      copyright: '© 2026. Diseñado y desarrollado por Julian Gonzalez.',
+      copyright: '© 2026',
+      credit: 'Diseñado y desarrollado',
     },
   },
   en: {
@@ -428,7 +431,8 @@ const translations: Record<Language, Translations> = {
     footer: {
       tagline1: 'Julian Gonzalez | Software Developer & Frontend Designer.',
       tagline2: 'Transforming ideas into scalable technological solutions.',
-      copyright: '© 2026. Designed and developed by Julian Gonzalez.',
+      copyright: '© 2026',
+      credit: 'Designed and developed',
     },
   },
 };

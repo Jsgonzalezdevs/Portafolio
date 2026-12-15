@@ -5,6 +5,9 @@ import { useLanguage } from '../context/LanguageContext';
 import { obtenerLenis } from '../lib/desplazamiento';
 import { CONTACTO, FacebookIcon, GithubIcon, InstagramIcon, LinkedinIcon, WhatsappIcon } from './SocialIcons';
 
+/** A dónde lleva la firma «By Julian». */
+const FIRMA_URL = 'https://byjulian.dev/';
+
 export const Footer: React.FC = () => {
   const { t, language } = useLanguage();
   const ref = useRef<HTMLElement>(null);
@@ -75,8 +78,21 @@ export const Footer: React.FC = () => {
         </motion.p>
       </div>
 
-      <p className="relative mx-auto max-w-6xl border-t border-white/[0.06] py-6 text-[10px] tracking-wider text-neutral-600 uppercase">
-        {t.footer.copyright}
+      <p className="relative mx-auto flex max-w-6xl flex-wrap items-baseline gap-x-2 gap-y-1 border-t border-white/[0.06] py-6 text-[11px] tracking-wider text-neutral-600">
+        <span className="uppercase">
+          {t.footer.copyright} · {t.footer.credit}
+        </span>
+        {/* Firma: enlaza a la página principal */}
+        <a
+          href={FIRMA_URL}
+          className="group relative font-display text-sm font-bold tracking-tight normal-case focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+        >
+          <span className="text-gradient">By Julian</span>
+          <span
+            aria-hidden="true"
+            className="absolute -bottom-0.5 left-0 h-px w-full origin-left scale-x-0 bg-[image:var(--degradado)] transition-transform duration-500 group-hover:scale-x-100"
+          />
+        </a>
       </p>
     </footer>
   );

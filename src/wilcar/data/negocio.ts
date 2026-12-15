@@ -126,8 +126,10 @@ export const negocio = {
   /** Línea del footer. Para quitarla: `mostrar: false`. */
   credito: {
     mostrar: true,
-    texto: 'Diseño y desarrollo: Julián González',
-    url: 'https://juliangonzalez.lat/',
+    texto: 'Diseño y desarrollo',
+    /** La misma firma del portafolio. */
+    firma: 'By Julian',
+    url: 'https://byjulian.dev/',
   },
 } as const;
 
