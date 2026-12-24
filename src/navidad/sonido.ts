@@ -1,4 +1,4 @@
-// Todo el sonido se fabrica en el momento: no hay archivos que descargar.
+// Casi todo el sonido se fabrica en el momento; el motor del Renault sí es una grabación.
 //
 // Los navegadores no dejan sonar nada hasta que la persona toca la página. Por eso
 // el motor se intenta prender al entrar y otra vez con cada toque, y quien quiera
@@ -93,6 +93,7 @@ export function cuidarSonido() {
   };
   eventos.forEach((e) => window.addEventListener(e, tocar, { capture: true, passive: true }));
   void grabarPolvora();
+  if (!mudo) void cargarRenault();
   document.addEventListener('visibilitychange', alVolver);
   despertarSonido();
   return () => {
@@ -349,10 +350,34 @@ let renault: Maquina | null = null;
 /** Cuándo giró la llave. Si el sonido estaba dormido, el arranque espera un momento. */
 let llave: number | null = null;
 
+let cinta: AudioBuffer | null = null;
+let bajando = false;
+let otroIntento = 0;
+
+/** Baja y prepara la grabación desde que entra, para que esté lista al girar la llave. */
+async function cargarRenault() {
+  if (cinta || bajando || typeof OfflineAudioContext === 'undefined') return;
+  bajando = true;
+  try {
+    const r = await fetch('/navidad/renault.mp3');
+    if (r.ok) cinta = await new OfflineAudioContext(1, 1, 44100).decodeAudioData(await r.arrayBuffer());
+  } catch {
+    // sin señal: el carro anda callado y en el próximo intento vuelve a probar
+  }
+  bajando = false;
+}
+
 const maquina = () => {
   const m = activo();
   if (!m) return null;
-  return (renault ??= new Maquina(m.ctx, m.seco));
+  if (!cinta) {
+    if (!bajando && performance.now() > otroIntento) {
+      otroIntento = performance.now() + 5000;
+      void cargarRenault();
+    }
+    return null;
+  }
+  return (renault ??= new Maquina(m.ctx, m.seco, cinta));
 };
 
 /** Sonidos del carro. Con el sonido apagado o dormido no hacen nada y luego se ponen al día. */
@@ -370,13 +395,13 @@ export const carroSuena = {
     if (!m) return;
     for (let i = 0; i < cuantas; i++) m.puerta(activo()!.ctx.currentTime + en + i * 0.23, 1 - i * 0.07);
   },
-  paso: (dt: number, mando: Mando) => {
+  paso: (mando: Mando) => {
     if (llave === null) return;
     const m = maquina();
     if (!m) return;
     const t = activo()!.ctx.currentTime;
     if (!m.prendida) m.prender(t, performance.now() - llave > 1500);
-    m.paso(dt, t, mando);
+    m.paso(t, mando);
   },
 };
 

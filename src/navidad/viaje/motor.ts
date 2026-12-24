@@ -183,7 +183,7 @@ export class Motor {
     const dt = (ahora - this.antes) / 1000;
     if (dt < 0.026) return; // unos 35 cuadros por segundo alcanzan de sobra
     this.antes = ahora;
-    if (this.estado.pausa) return this.ronronea(dt, false);
+    if (this.estado.pausa) return this.ronronea(false);
     try {
       this.mover(Math.min(0.08, dt));
       this.pintar();
@@ -199,8 +199,8 @@ export class Motor {
     }
   };
 
-  private ronronea(dt: number, gas: boolean) {
-    carroSuena.paso(Math.min(0.08, dt), { gas, reversa: this.pedal < 0, rapidez: gas || !this.estado.pausa ? Math.abs(this.v) / PLATA : 0, bajito: this.estado.truena });
+  private ronronea(gas: boolean) {
+    carroSuena.paso({ gas, reversa: this.pedal < 0, rapidez: gas || !this.estado.pausa ? Math.abs(this.v) / PLATA : 0, bajito: this.estado.truena });
   }
 
   private mover(dt: number) {
@@ -209,7 +209,7 @@ export class Motor {
       this.llave = Infinity;
       carroSuena.prender();
     }
-    this.ronronea(dt, this.t > this.coge && (this.pedal !== 0 || (!!this.destino && Math.abs(this.destino.x - this.x) > 260)));
+    this.ronronea(this.t > this.coge && (this.pedal !== 0 || (!!this.destino && Math.abs(this.destino.x - this.x) > 260)));
     this.sitio = this.sitio < 0 ? this.sitioIdeal() : this.sitio + (this.sitioIdeal() - this.sitio) * Math.min(1, dt * 2.6);
     const { paradas } = this.estado;
     paradas.forEach((q, i) => {

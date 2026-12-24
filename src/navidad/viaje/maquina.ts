@@ -1,140 +1,65 @@
-// El sonido del Renault 9, hecho desde cero: un cuatro cilindros de carburador con
-// árbol de levas en el bloque, que suena ronco, un poco disparejo y con su tiqueteo.
-//
-// Primero se calculan unas vueltas de motor a distintas revoluciones (y el arranque,
-// la apagada y las puertas); después `Maquina` las mezcla según cómo vaya el carro.
+// El sonido del Renault: una grabación de verdad de un motor Cléon de carburador, de la
+// misma familia del que trae el Renault 9. Son dos tomas de «lovretta» en Freesound
+// (sonidos 141240 y 141245, Creative Commons 0), cortadas y empatadas en un solo archivo:
+// encendido, ralentí, acelerada con sus cambios, crucero, soltar el pedal y apagada.
 
-export const MUESTREO = 24000;
-const MINIMAS = 850;
-/** A qué revoluciones se calcula cada vuelta; en medio se mezclan dos vecinas. */
-const BASES = [850, 1450, 2300, 3500];
-/** Orden de encendido 1-3-4-2: cada cilindro empuja un poquito distinto. */
-const CILINDROS = [{ fuerza: 1, corre: 0 }, { fuerza: 0.8, corre: 0.035 }, { fuerza: 0.94, corre: -0.02 }, { fuerza: 0.72, corre: 0.05 }];
+/** Dónde queda cada pedazo dentro de renault.mp3, en segundos: [desde, cuánto dura]. */
+export const PEDAZOS = {
+  prende: [0.2, 3.8],
+  ralenti: [4.42, 4.2604],
+  acelera: [9.1004, 16.8454],
+  crucero: [26.3658, 4.3095],
+  suelta: [31.0953, 3.5],
+  apaga: [34.8953, 1.1],
+} as const;
+type Pedazo = keyof typeof PEDAZOS;
 
-/** Azar que siempre da lo mismo, para que el motor no cambie de una visita a otra. */
-function dado(semilla: number) {
-  let s = semilla;
-  return () => {
-    s = (s * 16807) % 2147483647;
-    return (s / 2147483647) * 2 - 1;
-  };
+/** Cuánto tarda en coger después de girar la llave. */
+export const COGE = 0.92;
+/** En la acelerada: dónde empieza segunda y dónde tercera, para retomar en plena marcha. */
+const MARCHAS = [0, 3.3, 8.85];
+/** Hasta dónde llega primera; la reversa no pasa de ahí. */
+const FIN_PRIMERA = 2.55;
+/** Al soltar, en este punto ya llegó a ralentí. */
+const YA_CALMADO = 3.05;
+
+/** Revoluciones medidas en la grabación: [segundo, rpm]. */
+const SUBE = [[0, 900], [1.5, 1160], [1.95, 1680], [2.55, 2700], [3.5, 2310], [4.95, 2780], [6.15, 3190], [7.05, 3550], [7.9, 3900], [8.8, 2820], [9.6, 3140], [11.4, 3550], [13.2, 4070], [15.4, 4300], [16.8, 2600]];
+const BAJA = [[0, 5800], [0.4, 4750], [0.7, 3830], [1, 3240], [1.3, 2610], [1.6, 1950], [1.9, 1550], [2.2, 1140], [2.5, 870], [2.8, 757]];
+const DE_CRUCERO = 2480;
+
+export function rpmAl(segundo: number) {
+  const i = SUBE.findIndex(([t]) => t > segundo);
+  if (i <= 0) return SUBE[i < 0 ? SUBE.length - 1 : 0][1];
+  const [[a, x], [b, y]] = [SUBE[i - 1], SUBE[i]];
+  return x + ((y - x) * (segundo - a)) / (b - a);
+}
+/** En qué momento de la bajada va el motor a esas revoluciones, para empatar sin salto. */
+export function dondeBaja(rpm: number) {
+  const i = BAJA.findIndex(([, r]) => r <= rpm);
+  if (i <= 0) return i < 0 ? YA_CALMADO : 0;
+  const [[a, x], [b, y]] = [BAJA[i - 1], BAJA[i]];
+  return a + ((b - a) * (x - rpm)) / (x - y);
 }
 
-/** Suma un golpe que se apaga: varios tonos con su altura, volumen y duración. */
-function golpe(b: Float32Array<ArrayBuffer>, en: number, tonos: [hz: number, vol: number, dura: number][], cierra = false) {
-  const n = b.length;
-  tonos.forEach(([hz, vol, dura]) => {
-    const largo = Math.round(dura * 5 * MUESTREO);
-    const paso = (Math.PI * 2 * hz) / MUESTREO;
-    for (let i = 0; i < largo; i++) {
-      const k = en + i;
-      if (!cierra && k >= n) break;
-      const sube = Math.min(1, i / 14);
-      b[((k % n) + n) % n] += Math.sin(i * paso) * vol * sube * Math.exp(-i / (dura * MUESTREO));
-    }
-  });
-}
-
-/** Un soplo de ruido: `tono` bajo suena sordo, alto suena a siseo. */
-function soplo(b: Float32Array<ArrayBuffer>, en: number, vol: number, dura: number, tono: number, r: () => number, cierra = false) {
-  const n = b.length;
-  const largo = Math.round(dura * 5 * MUESTREO);
-  let bajo = 0;
-  let lento = 0;
-  for (let i = 0; i < largo; i++) {
-    const k = en + i;
-    if (!cierra && k >= n) break;
-    bajo += (r() - bajo) * tono;
-    lento += (bajo - lento) * 0.03;
-    b[((k % n) + n) % n] += (bajo - lento) * vol * Math.min(1, i / 20) * Math.exp(-i / (dura * MUESTREO));
-  }
-}
-
-function parejo(b: Float32Array<ArrayBuffer>, nivel: number) {
-  let suma = 0;
-  for (const v of b) suma += v * v;
-  const k = nivel / Math.sqrt(suma / b.length || 1);
-  for (let i = 0; i < b.length; i++) b[i] = Math.tanh(b[i] * k * 1.25) / 1.25;
-  return b;
-}
-
-/** Unas vueltas completas de motor, que se pueden repetir sin que se note el corte. */
-export function vueltas(rpm: number) {
-  const ciclo = (120 / rpm) * MUESTREO; // cuatro tiempos: dos giros
-  const cuantos = Math.max(10, Math.round((1.5 * MUESTREO) / ciclo));
-  const b = new Float32Array(Math.round(ciclo * cuantos));
-  const r = dado(rpm * 7 + 3);
-  const f = (rpm - MINIMAS) / (3500 - MINIMAS);
-  const corta = 1 - f * 0.45;
-  for (let c = 0; c < cuantos; c++) {
-    CILINDROS.forEach(({ fuerza, corre }, i) => {
-      // En ralentí el carburador no reparte igual: unas explosiones salen más flojas.
-      const v = fuerza * (1 + r() * (0.17 - f * 0.1));
-      const en = Math.round((c + (i + corre * (1 - f * 0.6) + r() * 0.012) / 4) * ciclo);
-      golpe(b, en, [[84, 0.62 * v, 0.022 * corta], [168, 0.66 * v, 0.016 * corta], [335, 0.74 * v, 0.013 * corta], [610, 0.62 * v, 0.009], [1080, 0.4 * v, 0.006], [1850, 0.18 * v, 0.003]], true);
-      soplo(b, en, (0.85 + f * 0.5) * v, 0.008, 0.36, r, true);
-      soplo(b, en + Math.round(ciclo * 0.11), 0.26 + f * 0.25, 0.012, 0.12, r, true); // aspira
-    });
-    // El tiqui-tiqui de las válvulas.
-    for (let i = 0; i < 8; i++) golpe(b, Math.round((c + (i + 0.4 + r() * 0.05) / 8) * ciclo), [[2350 + r() * 260, 0.24 + r() * 0.1, 0.0016], [3900, 0.09, 0.001]], true);
-  }
-  return parejo(b, 0.2);
-}
-
-/** Cuánto dura el motor de arranque antes de que coja. */
-export const COGE = 0.98;
-
-/** «Ñi-ñi-ñi-ñi»: el motor de arranque forzando con cada compresión, hasta que coge. */
-export function arranque() {
-  const b = new Float32Array(Math.round((COGE + 0.35) * MUESTREO));
-  const r = dado(91);
-  golpe(b, 0, [[1700, 0.5, 0.003], [420, 0.6, 0.008], [140, 0.5, 0.014]]); // el automático
-  let fase = 0;
-  let bajo = 0;
-  for (let i = Math.round(0.05 * MUESTREO); i < b.length; i++) {
-    const t = i / MUESTREO;
-    const golpes = 6.6 + t * 1.6; // compresiones por segundo: va cogiendo velocidad
-    const aprieta = 0.5 + 0.5 * Math.cos(Math.PI * 2 * golpes * t);
-    const hz = (268 + t * 46) * (1 - aprieta * 0.24) * Math.min(1, (t - 0.04) / 0.07);
-    fase += hz / MUESTREO;
-    const p = fase % 1;
-    bajo += (r() - bajo) * 0.35;
-    const zumba = (p * 2 - 1) * 0.42 + Math.sin(fase * Math.PI * 2 * 3.02) * 0.3 + Math.sin(fase * Math.PI * 2 * 7.1) * 0.16;
-    const queda = t < COGE ? 1 : Math.max(0, 1 - (t - COGE) / 0.09);
-    b[i] += (zumba * (0.55 + 0.45 * (1 - aprieta)) + bajo * (0.16 + aprieta * 0.2)) * 0.5 * queda;
-  }
-  // Tose un par de veces antes de coger del todo.
-  [0.56, 0.74, 0.86, 0.93].forEach((t, i) => {
-    const en = Math.round(t * MUESTREO);
-    golpe(b, en, [[78, 0.75 + i * 0.12, 0.03], [160, 0.6, 0.02], [330, 0.4, 0.012], [640, 0.22, 0.006]]);
-    soplo(b, en, 0.8, 0.013, 0.25, r);
-  });
-  return parejo(b, 0.17);
-}
-
-/** Lo último que hace al apagarlo: tres sacudidas y se queda quieto. */
-export function apagada() {
-  const b = new Float32Array(Math.round(0.7 * MUESTREO));
-  const r = dado(37);
-  [0, 0.09, 0.21, 0.37].forEach((t, i) => {
-    const en = Math.round(t * MUESTREO);
-    const v = 1 - i * 0.2;
-    golpe(b, en, [[72 - i * 6, v, 0.034], [150 - i * 9, 0.7 * v, 0.022], [310, 0.6 * v, 0.013], [640, 0.4 * v, 0.008], [1150, 0.2 * v, 0.004]]);
-    soplo(b, en, 0.6 * v, 0.014, 0.16, r);
-  });
-  return parejo(b, 0.13);
-}
-
+const MUESTREO = 24000;
 /** La puerta de lata: el pestillo, el golpe y lo que queda vibrando. */
 export function portazo() {
   const b = new Float32Array(Math.round(0.42 * MUESTREO));
-  const r = dado(53);
-  golpe(b, 0, [[2100, 0.5, 0.002], [1250, 0.45, 0.004]]);
-  const en = Math.round(0.022 * MUESTREO);
-  golpe(b, en, [[96, 0.9, 0.032], [178, 0.8, 0.022], [365, 0.7, 0.016], [690, 0.45, 0.011], [1480, 0.26, 0.006]]);
-  soplo(b, en, 1.3, 0.011, 0.2, r);
-  golpe(b, Math.round(0.075 * MUESTREO), [[1900, 0.12, 0.003], [640, 0.1, 0.012]]);
-  return parejo(b, 0.12);
+  let s = 53;
+  const r = () => ((s = (s * 16807) % 2147483647) / 2147483647) * 2 - 1;
+  const golpe = (en: number, tonos: [hz: number, vol: number, dura: number][]) => tonos.forEach(([hz, vol, dura]) => {
+    for (let i = 0, k = Math.round(en * MUESTREO); i < dura * 5 * MUESTREO && k + i < b.length; i++) b[k + i] += Math.sin((i * Math.PI * 2 * hz) / MUESTREO) * vol * Math.min(1, i / 14) * Math.exp(-i / (dura * MUESTREO));
+  });
+  golpe(0, [[2100, 0.5, 0.002], [1250, 0.45, 0.004]]);
+  golpe(0.022, [[96, 0.9, 0.032], [178, 0.8, 0.022], [365, 0.7, 0.016], [690, 0.45, 0.011], [1480, 0.26, 0.006]]);
+  golpe(0.075, [[1900, 0.12, 0.003], [640, 0.1, 0.012]]);
+  let bajo = 0;
+  for (let i = Math.round(0.022 * MUESTREO), k = 0; i < b.length; i++, k++) {
+    bajo += (r() - bajo) * 0.2;
+    b[i] += bajo * 1.2 * Math.min(1, k / 20) * Math.exp(-k / (0.011 * MUESTREO));
+  }
+  return b.map((v) => Math.tanh(v * 0.55));
 }
 
 export interface Mando {
@@ -146,163 +71,131 @@ export interface Mando {
   /** Mientras truena la pólvora el motor se oye pasito. */
   bajito: boolean;
 }
+type Estado = 'apagado' | 'prende' | 'ralenti' | 'acelera' | 'crucero' | 'suelta';
 
-/** Hasta qué velocidad llega cada marcha y entre qué revoluciones se mueve. */
-const MARCHAS = [
-  { hasta: 0.24, de: 1150, a: 3750 },
-  { hasta: 0.5, de: 2050, a: 3650 },
-  { hasta: 0.78, de: 2200, a: 3350 },
-  { hasta: 1.01, de: 2250, a: 2850 },
-];
-const CAMBIO = 0.24;
-
-/**
- * El motor andando. Lleva su propia cuenta de marchas y revoluciones: el carro del
- * dibujo coge velocidad en un segundo, pero lo bonito es oírlo estirarse y cambiar.
- */
+/** Va pasando de un pedazo de la grabación a otro según el pedal, siempre fundiendo. */
 export class Maquina {
   private ctx: BaseAudioContext;
   private destino: AudioNode;
-  private vivas: { fuente: AudioBufferSourceNode; volumen: GainNode; base: number }[] = [];
-  private filtro: BiquadFilterNode;
+  private cinta: AudioBuffer;
   private tope: GainNode;
-  private tomas = new Map<string, AudioBuffer>();
-  private cogio = 0;
-  private velocidad = 0;
-  private marcha = 0;
-  private cambia = 0;
-  private gira = MINIMAS;
-  private carga = 0;
-  prendida = false;
+  private lata: AudioBuffer | null = null;
+  private suena: { fuente: AudioBufferSourceNode; volumen: GainNode } | null = null;
+  /** Cuándo empezó el pedazo de ahora, contando desde su comienzo. */
+  private desde = 0;
+  /** En qué segundo de la acelerada iba, para retomar la marcha. */
+  private iba = 0;
+  estado: Estado = 'apagado';
 
-  constructor(ctx: BaseAudioContext, destino: AudioNode) {
+  constructor(ctx: BaseAudioContext, destino: AudioNode, cinta: AudioBuffer) {
     this.ctx = ctx;
     this.destino = destino;
-    this.filtro = ctx.createBiquadFilter();
-    this.filtro.type = 'lowpass';
-    this.filtro.Q.value = 0.6;
+    this.cinta = cinta;
     this.tope = ctx.createGain();
-    this.tope.gain.value = 0;
-    this.filtro.connect(this.tope).connect(destino);
+    this.tope.gain.value = 0.85;
+    this.tope.connect(destino);
   }
 
-  get revoluciones() {
-    return this.gira;
-  }
-  get enMarcha() {
-    return this.marcha + 1;
+  get prendida() {
+    return this.estado !== 'apagado';
   }
 
-  private toma(nombre: string, hacer: () => Float32Array<ArrayBuffer>) {
-    let b = this.tomas.get(nombre);
-    if (!b) {
-      const datos = hacer();
-      b = this.ctx.createBuffer(1, datos.length, MUESTREO);
-      b.copyToChannel(datos, 0);
-      this.tomas.set(nombre, b);
+  /** Empieza un pedazo en `en` segundos y va callando el que venía sonando. */
+  private poner(que: Pedazo, t: number, en = 0, cruce = 0.12) {
+    this.callar(t, cruce);
+    const [inicio, dura] = PEDAZOS[que];
+    const fuente = this.ctx.createBufferSource();
+    const volumen = this.ctx.createGain();
+    fuente.buffer = this.cinta;
+    volumen.gain.value = 0;
+    volumen.gain.setTargetAtTime(1, t, cruce / 3);
+    fuente.connect(volumen).connect(this.tope);
+    if (que === 'ralenti' || que === 'crucero') {
+      fuente.loop = true;
+      fuente.loopStart = inicio;
+      fuente.loopEnd = inicio + dura;
+      fuente.start(t, inicio + en);
+    } else fuente.start(t, inicio + en, dura - en);
+    fuente.onended = () => volumen.disconnect();
+    this.suena = { fuente, volumen };
+    this.desde = t - en;
+  }
+  private callar(t: number, cruce: number) {
+    if (!this.suena) return;
+    const { fuente, volumen } = this.suena;
+    volumen.gain.cancelScheduledValues(t);
+    volumen.gain.setTargetAtTime(0, t, cruce / 3);
+    fuente.stop(t + cruce * 2.5);
+    this.suena = null;
+  }
+
+  puerta(t: number, ritmo = 1) {
+    if (!this.lata) {
+      const datos = portazo();
+      this.lata = this.ctx.createBuffer(1, datos.length, MUESTREO);
+      this.lata.copyToChannel(datos, 0);
     }
-    return b;
-  }
-  private suelta(nombre: string, hacer: () => Float32Array<ArrayBuffer>, t: number, volumen: number, ritmo = 1) {
     const s = this.ctx.createBufferSource();
     const g = this.ctx.createGain();
-    s.buffer = this.toma(nombre, hacer);
+    s.buffer = this.lata;
     s.playbackRate.value = ritmo;
-    g.gain.value = volumen;
+    g.gain.value = 0.5;
     s.connect(g).connect(this.destino);
     s.onended = () => g.disconnect();
     s.start(t);
   }
 
-  puerta(t: number, ritmo = 1) {
-    this.suelta('puerta', portazo, t, 1.1, ritmo);
-  }
-
   /** Gira la llave. `yaAndando` es para cuando el sonido se activa con el carro prendido. */
   prender(t: number, yaAndando = false) {
     if (this.prendida) return;
-    this.prendida = true;
-    if (!yaAndando) this.suelta('arranque', arranque, t, 0.95);
-    this.cogio = yaAndando ? t - 9 : t + COGE;
-    this.velocidad = 0;
-    this.marcha = 0;
-    this.cambia = 0;
-    this.gira = yaAndando ? MINIMAS : 500;
-    this.vivas = BASES.map((base) => {
-      const fuente = this.ctx.createBufferSource();
-      const volumen = this.ctx.createGain();
-      fuente.buffer = this.toma(`v${base}`, () => vueltas(base));
-      fuente.loop = true;
-      volumen.gain.value = 0;
-      fuente.connect(volumen).connect(this.filtro);
-      fuente.start(t);
-      return { fuente, volumen, base };
-    });
+    this.estado = yaAndando ? 'ralenti' : 'prende';
+    this.poner(this.estado as Pedazo, t, 0, yaAndando ? 0.3 : 0.01);
   }
 
   apagar(t: number) {
     if (!this.prendida) return;
-    this.prendida = false;
-    const habia = t > this.cogio;
-    this.tope.gain.cancelScheduledValues(t);
-    this.tope.gain.setTargetAtTime(0, t, 0.05);
-    this.vivas.forEach(({ fuente, volumen }) => {
-      fuente.playbackRate.setTargetAtTime(0.35, t, 0.12);
-      fuente.stop(t + 0.5);
-      fuente.onended = () => volumen.disconnect();
-    });
-    this.vivas = [];
-    if (habia) this.suelta('apagada', apagada, t + 0.05, 1);
+    this.estado = 'apagado';
+    this.poner('apaga', t, 0, 0.08);
   }
 
-  /** Un pasito de tiempo: decide marcha y revoluciones, y mueve los volúmenes hacia allá. */
-  paso(dt: number, t: number, { gas, reversa, rapidez, bajito }: Mando) {
+  paso(t: number, { gas, reversa, rapidez, bajito }: Mando) {
     if (!this.prendida) return;
-    const desde = t - this.cogio;
-    let quiere = MINIMAS + Math.sin(t * 2.1) * 16 + Math.sin(t * 5.7) * 11;
-    let carga = 0.12;
+    const va = t - this.desde;
+    const pisa = gas && rapidez > 0.02;
+    this.tope.gain.setTargetAtTime(bajito ? 0.28 : 0.85, t, 0.15);
 
-    if (gas && rapidez > 0.02) {
-      const tope = reversa ? 0.2 : 1;
-      this.velocidad = Math.min(tope, this.velocidad + dt * (0.26 - this.velocidad * 0.12));
-      if (this.velocidad > MARCHAS[this.marcha].hasta && this.marcha < MARCHAS.length - 1) {
-        this.marcha += 1;
-        this.cambia = CAMBIO;
+    if (this.estado === 'prende') {
+      if (pisa && va > COGE) this.acelerar(t, 0, 0.3);
+      else if (va > PEDAZOS.prende[1] - 0.6) this.quedarse(t, 0.45);
+    } else if (this.estado === 'ralenti') {
+      if (pisa) this.acelerar(t, 0);
+    } else if (this.estado === 'acelera') {
+      if (!pisa) this.soltar(t, rpmAl(va), va);
+      else if (va > (reversa ? FIN_PRIMERA : PEDAZOS.acelera[1] - 0.3)) {
+        this.estado = 'crucero';
+        this.iba = va;
+        this.poner('crucero', t, 0, 0.3);
       }
-      const m = MARCHAS[this.marcha];
-      const antes = this.marcha ? MARCHAS[this.marcha - 1].hasta : 0;
-      quiere = m.de + (m.a - m.de) * Math.min(1, (this.velocidad - antes) / (m.hasta - antes));
-      carga = this.velocidad >= tope ? 0.55 : 1;
-    } else {
-      // Suelta el pedal: mete el embrague y las revoluciones se caen solas.
-      this.velocidad = Math.max(0, Math.min(this.velocidad, rapidez + 0.4) - dt * 0.9);
-      while (this.marcha > 0 && this.velocidad < MARCHAS[this.marcha - 1].hasta * 0.7) this.marcha -= 1;
-      if (rapidez > 0.1) quiere = Math.max(quiere, MINIMAS + this.velocidad * 900);
-    }
-    if (this.cambia > 0) {
-      this.cambia -= dt;
-      carga = 0.05;
-    }
-    // Recién prendido pega el brinco y se queda un ratico acelerado, como en frío.
-    if (desde > 0 && desde < 7) {
-      const brinco = Math.exp(-(((desde - 0.3) / 0.24) ** 2));
-      quiere = Math.max(quiere, MINIMAS + 2050 * brinco + 330 * Math.exp(-desde / 1.9));
-      carga = Math.max(carga, brinco * 0.85);
-    }
+    } else if (this.estado === 'crucero') {
+      if (!pisa) this.soltar(t, DE_CRUCERO, this.iba);
+    } else if (pisa) {
+      // Volvió a pisar en plena marcha: retoma en la que iba, o en primera si ya casi paraba.
+      const marcha = rapidez < 0.3 || reversa ? 0 : MARCHAS.findLastIndex((m) => m <= this.iba);
+      this.acelerar(t, MARCHAS[marcha]);
+    } else if (va > YA_CALMADO) this.quedarse(t, 0.3);
+  }
 
-    const prisa = quiere > this.gira ? 7.5 : this.cambia > 0 ? 8 : 3.4;
-    this.gira += (quiere - this.gira) * Math.min(1, dt * prisa);
-    this.carga += (carga - this.carga) * Math.min(1, dt * 11);
-
-    const rpm = this.gira;
-    const i = Math.max(0, BASES.findLastIndex((b) => b <= rpm));
-    const j = Math.min(BASES.length - 1, i + 1);
-    const k = i === j ? 0 : Math.max(0, Math.min(1, Math.log(rpm / BASES[i]) / Math.log(BASES[j] / BASES[i])));
-    this.vivas.forEach(({ fuente, volumen, base }, n) => {
-      fuente.playbackRate.setTargetAtTime(rpm / base, t, 0.02);
-      volumen.gain.setTargetAtTime(n === i ? Math.cos((k * Math.PI) / 2) : n === j ? Math.sin((k * Math.PI) / 2) : 0, t, 0.025);
-    });
-    this.filtro.frequency.setTargetAtTime(1500 + this.carga * 3600 + rpm * 0.3, t, 0.03);
-    this.tope.gain.setTargetAtTime(desde < 0 ? 0 : (0.36 + this.carga * 0.5 + (rpm - MINIMAS) / 14000) * (bajito ? 0.3 : 1), t, desde < 0.3 ? 0.02 : 0.05);
+  private acelerar(t: number, en: number, cruce = 0.16) {
+    this.estado = 'acelera';
+    this.poner('acelera', t, en, cruce);
+  }
+  private quedarse(t: number, cruce: number) {
+    this.estado = 'ralenti';
+    this.poner('ralenti', t, 0, cruce);
+  }
+  private soltar(t: number, rpm: number, iba: number) {
+    this.estado = 'suelta';
+    this.iba = iba;
+    this.poner('suelta', t, dondeBaja(rpm), 0.12);
   }
 }
