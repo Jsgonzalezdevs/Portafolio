@@ -26,7 +26,7 @@ function montar(abiertas: number, desde = SALIDA - 120) {
   const lienzo = document.createElement('canvas');
   Object.defineProperties(lienzo, { clientWidth: { value: ANCHO }, clientHeight: { value: ALTO } });
   lienzo.getBoundingClientRect = () => new DOMRect(0, 0, ANCHO, ALTO);
-  const avisos = { llegar: vi.fn(), peaje: vi.fn(), cerca: vi.fn(), tocar: vi.fn() };
+  const avisos = { llegar: vi.fn(), peaje: vi.fn(), cerca: vi.fn(), tocar: vi.fn(), motor: vi.fn() };
   const motor = new Motor(lienzo, avisos, desde);
   motor.estado = { paradas: PARADAS.map((_, i) => ({ abierta: i < abiertas, ganada: false, regalo: false })), cuenta: '1:00', noche: false, fiesta: false, truena: false, regalos: 5, juntos: false, portada: false, pausa: false };
   const x = () => (motor as unknown as { x: number }).x;
@@ -107,6 +107,43 @@ describe('el Renault', () => {
     motor.irA(1, llego);
     correr(10);
     expect(llego).toHaveBeenCalledOnce();
+  });
+
+  it('se apaga y se prende con la llave, y al pisar el acelerador prende solo', () => {
+    const { motor, avisos, x } = montar(5);
+    motor.acelerar(1);
+    correr(3);
+    expect(avisos.motor).toHaveBeenLastCalledWith(true);
+    motor.apagarMotor();
+    expect(avisos.motor).toHaveBeenLastCalledWith(false);
+    correr(3);
+    const quieto = x();
+    correr(3);
+    expect(x()).toBe(quieto);
+    motor.acelerar(1);
+    correr(0.5);
+    expect(x()).toBe(quieto); // todavía está cogiendo
+    correr(1.5);
+    expect(x()).toBeGreaterThan(quieto + 50);
+    expect(avisos.motor).toHaveBeenCalledTimes(3);
+  });
+
+  it('si lo dejaron apagado, sigue apagado al volver de la casa', () => {
+    const { motor, avisos } = montar(5, parqueoDe(PARADAS[0]));
+    motor.prender();
+    motor.apagarMotor();
+    motor.bajarse(0, () => {});
+    correr(2);
+    motor.subirse();
+    correr(4);
+    expect(avisos.motor).toHaveBeenLastCalledWith(false);
+    // Y si venía prendido, vuelve a prender.
+    motor.prender();
+    motor.bajarse(0, () => {});
+    correr(2);
+    motor.subirse();
+    correr(4);
+    expect(avisos.motor).toHaveBeenLastCalledWith(true);
   });
 
   it('la puerta que devuelve queda dentro de la pantalla en los cinco pueblos', () => {

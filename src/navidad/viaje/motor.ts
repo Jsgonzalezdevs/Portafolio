@@ -35,6 +35,8 @@ export interface Avisos {
   /** Cambió la parada que tiene al lado (o ninguna). */
   cerca: (i: number | null) => void;
   tocar: (que: Cosa, x: number, y: number) => void;
+  /** Se prendió o se apagó el motor. */
+  motor: (prendido: boolean) => void;
 }
 
 /** Los ocobos de Ibagué, a la salida y al regreso, y los dos puentes del camino. */
@@ -71,7 +73,10 @@ export class Motor {
   private pito = -9;
   /** Cuándo gira la llave y cuándo coge el motor. Antes de eso el carro no se mueve. */
   private llave = Infinity;
-  private coge = -9;
+  private coge = Infinity;
+  private prendido = false;
+  /** Si estaba prendido al bajarse, prende otra vez al subirse. */
+  private volverAPrender = false;
   estado: Estado = { paradas: PARADAS.map(() => ({ abierta: false, ganada: false, regalo: false })), cuenta: '', noche: false, fiesta: false, truena: false, regalos: 5, juntos: false, portada: true, pausa: false };
 
   private lienzo: HTMLCanvasElement;
@@ -111,7 +116,10 @@ export class Motor {
   acelerar(sentido: -1 | 0 | 1) {
     if (sentido && this.abajo?.dir === 1) return;
     this.pedal = sentido;
-    if (sentido) this.destino = null;
+    if (sentido) {
+      this.destino = null;
+      this.prender();
+    }
   }
 
   /** Piloto automático hasta una parada. */
@@ -122,6 +130,7 @@ export class Motor {
     this.pedal = 0;
     this.vistas.add(i);
     this.destino = { x: parqueoDe(PARADAS[i]), alLlegar };
+    this.prender();
   }
 
   /** Se bajan del carro y caminan hasta la puerta. */
@@ -130,8 +139,8 @@ export class Motor {
     this.v = 0;
     this.pedal = 0;
     this.destino = null;
-    this.llave = Infinity;
-    carroSuena.apagar();
+    this.volverAPrender = this.prendido;
+    this.apagarMotor();
     carroSuena.puertas(this.estado.juntos ? 2 : 1, 0.5);
     this.abajo = { i, p: this.abajo?.i === i ? this.abajo.p : 0, dir: 1, listo };
   }
@@ -141,8 +150,24 @@ export class Motor {
 
   /** Gira la llave: tose, coge y ahí sí se puede arrancar. */
   prender(en = 0) {
+    if (this.prendido) return;
+    // Si vienen caminando de vuelta, primero se suben.
+    if (this.abajo) return void (this.volverAPrender = true);
+    this.prendido = true;
     this.llave = this.t + en;
     this.coge = this.llave + COGE;
+    this.avisos.motor(true);
+  }
+  /** Lo apaga: el carro se va frenando solo y queda en silencio. */
+  apagarMotor() {
+    if (!this.prendido) return;
+    this.prendido = false;
+    this.llave = Infinity;
+    this.coge = Infinity;
+    this.pedal = 0;
+    this.destino = null;
+    carroSuena.apagar();
+    this.avisos.motor(false);
   }
   pitar() {
     this.pito = this.t;
@@ -229,7 +254,7 @@ export class Motor {
       if (a.dir === -1 && a.p <= 0) {
         this.abajo = null;
         carroSuena.puertas(2);
-        this.prender(0.5);
+        if (this.volverAPrender) this.prender(0.5);
       }
       return;
     }

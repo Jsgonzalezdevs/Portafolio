@@ -63,6 +63,7 @@ export function App() {
   // Él sale solo de Ibagué; ella se sube el 25 en Chiquinquirá.
   const [juntos, setJuntos] = useState(ganadas.length > 0);
   const recienSubida = useRef(false);
+  const [andando, setAndando] = useState(false);
   const [foto, setFoto] = useState<Foto | null>(null);
   const sonido = useSyncExternalStore(alCambiarSonido, estadoSonido);
   const mudo = sonido === 'mudo';
@@ -156,6 +157,7 @@ export function App() {
       peaje: (i) => alDia.current.peaje(i),
       tocar: (que, x, y) => alDia.current.descubrir(que, x, y),
       cerca: setCerca,
+      motor: setAndando,
     }, desde);
     motor.current = m;
     return () => m.apagar();
@@ -230,8 +232,10 @@ export function App() {
       : listas.length ? `Ya abrieron el peaje. Acelera, que nos esperan en ${pueblo(listas[0].dia)}.` : 'Qué bueno verte, mi vida. ¿Damos una vuelta?');
   };
 
-  const teclas = useRef({ pitar, entrar: () => {} });
-  useEffect(() => { teclas.current = { pitar, entrar: () => cerca !== null && entrar(cerca) }; });
+  const girarLlave = () => (andando ? motor.current?.apagarMotor() : motor.current?.prender());
+
+  const teclas = useRef({ pitar, girarLlave, entrar: () => {} });
+  useEffect(() => { teclas.current = { pitar, girarLlave, entrar: () => cerca !== null && entrar(cerca) }; });
   const maneja = arranco && !ocupado && !bajando;
   useEffect(() => {
     if (!maneja) return;
@@ -240,6 +244,7 @@ export function App() {
       if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { pedal(e.key === 'ArrowRight' ? 1 : -1); e.preventDefault(); }
       else if (e.key === ' ' && !e.repeat && !boton) { teclas.current.pitar(); e.preventDefault(); }
       else if (e.key === 'Enter' && !e.repeat && !boton) teclas.current.entrar();
+      else if (e.key.toLowerCase() === 'm' && !e.repeat && !e.metaKey && !e.ctrlKey) teclas.current.girarLlave();
     };
     const sube = (e: KeyboardEvent) => { if (e.key.startsWith('Arrow')) pedal(0); };
     const suelta = () => pedal(0);
@@ -332,6 +337,10 @@ export function App() {
               </div>
             )}
             <button type="button" className="pedal atras" {...sostener(-1)} aria-label="Reversa: mantén presionado">Reversa</button>
+            <button type="button" className={`pedal llave ${andando ? 'prendida' : ''}`} onClick={girarLlave} disabled={bajando} aria-label={andando ? 'Apagar el motor' : 'Prender el motor'}>
+              <svg viewBox="0 0 24 24" aria-hidden="true" shapeRendering="crispEdges"><path d="M8 2h8v2h2v6h-2v2h-2v9h-2v1h-2V12H8v-2H6V4h2zM10 5v3h4V5zM14 14h3v2h-3zM14 18h2v2h-2z" fill="currentColor" fillRule="evenodd" /></svg>
+              Motor
+            </button>
             <button type="button" className="pedal pito" onClick={pitar}>Pitar</button>
             <button type="button" className="pedal gas" {...sostener(1)} aria-label="Acelerar: mantén presionado">Acelerar</button>
           </div>

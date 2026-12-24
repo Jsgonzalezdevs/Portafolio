@@ -140,6 +140,13 @@ describe('el viaje', () => {
     expect(screen.getByText('Súbete, mi amor. La próxima parada es Ráquira.')).toBeInTheDocument();
   });
 
+  it('el motor se puede apagar y prender con la llave', async () => {
+    await subirse();
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Apagar el motor' })); });
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Prender el motor' })); });
+    expect(screen.getByRole('button', { name: 'Apagar el motor' })).toBeInTheDocument();
+  });
+
   it('le cree al servidor aunque el celular esté adelantado una semana', async () => {
     vi.useFakeTimers({ toFake: ['Date'] });
     vi.setSystemTime(PRIMERA + 7 * DIA);
