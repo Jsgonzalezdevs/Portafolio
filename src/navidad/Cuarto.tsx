@@ -55,6 +55,8 @@ export function Cuarto({ dato, ahora, desde, ganada, onClave, onGanar, onVisto, 
     if (!d.open) {
       if (d.showModal) d.showModal();
       else d.setAttribute('open', '');
+      // El foco va al cuarto y no a la clave: si no, en el celular se abre el teclado solo.
+      d.focus();
     }
     document.documentElement.style.overflow = 'hidden';
     if (!quieto) d.animate([{ clipPath: hueco }, { clipPath: 'inset(0px 0px 0px 0px)' }], { duration: 700, easing: 'cubic-bezier(.65,0,.2,1)' });
@@ -84,7 +86,7 @@ export function Cuarto({ dato, ahora, desde, ganada, onClave, onGanar, onVisto, 
   };
 
   return (
-    <dialog ref={ref} className={`cuarto ${etapa === 'regalo' ? 'c' : 'j'}${dia}`} style={{ '--pueblo': fondo(dia) } as React.CSSProperties} aria-label={`Casa del ${nombreDelDia(dia)}`} onCancel={(e) => { e.preventDefault(); salir(); }}>
+    <dialog ref={ref} tabIndex={-1} className={`cuarto ${etapa === 'regalo' ? 'c' : 'j'}${dia}`} style={{ '--pueblo': fondo(dia) } as React.CSSProperties} aria-label={`Casa del ${nombreDelDia(dia)}`} onCancel={(e) => { e.preventDefault(); salir(); }}>
       {etapa === 'juego' && <Juego onGanar={ganar} />}
       {etapa === 'premio' && (
         <Premio dia={dia} falta={Math.max(0, dato.destapa - ahora)} destapado={!!regalo} onClave={onClave} onDestapar={() => setEtapa('regalo')} onRepetir={() => setEtapa('juego')} />

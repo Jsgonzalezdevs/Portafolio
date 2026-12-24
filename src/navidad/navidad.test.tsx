@@ -147,6 +147,25 @@ describe('el viaje', () => {
     expect(screen.getByRole('button', { name: 'Apagar el motor' })).toBeInTheDocument();
   });
 
+  it('dejar el dedo en los botones no selecciona texto ni abre el menú de copiar', async () => {
+    const { unmount } = await subirse();
+    const gas = screen.getByRole('button', { name: /^Acelerar/ });
+    const llave = screen.getByRole('button', { name: 'Apagar el motor' });
+    const seDeja = (nodo: Node, tipo: string) => nodo.dispatchEvent(new Event(tipo, { bubbles: true, cancelable: true }));
+    ['selectstart', 'contextmenu', 'dragstart', 'touchstart'].forEach((tipo) => expect(seDeja(gas.firstChild!, tipo)).toBe(false));
+    // La llave funciona con toque normal, y donde se escribe la clave sí se puede pegar.
+    expect(seDeja(llave, 'touchstart')).toBe(true);
+    const campo = document.body.appendChild(document.createElement('input'));
+    ['selectstart', 'contextmenu'].forEach((tipo) => expect(seDeja(campo, tipo)).toBe(true));
+    fireEvent.pointerDown(gas);
+    expect(gas).toHaveAttribute('data-hundido');
+    fireEvent.pointerUp(gas);
+    expect(gas).not.toHaveAttribute('data-hundido');
+    campo.remove();
+    unmount();
+    expect(seDeja(document.body, 'selectstart')).toBe(true);
+  });
+
   it('le cree al servidor aunque el celular esté adelantado una semana', async () => {
     vi.useFakeTimers({ toFake: ['Date'] });
     vi.setSystemTime(PRIMERA + 7 * DIA);

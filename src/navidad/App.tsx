@@ -6,6 +6,7 @@ import { Polvora } from './Polvora';
 import { Red } from './Red';
 import { SECRETOS, TOTAL, type Id } from './secretos';
 import { alCambiarSonido, cuidarSonido, estadoSonido, silenciar, sonar } from './sonido';
+import { comoUnJuego, hundir } from './tacto';
 import { retrato } from './viaje/gente';
 import { Motor } from './viaje/motor';
 import { PARADAS, parqueoDe, SALIDA, type Foto } from './viaje/ruta';
@@ -264,6 +265,7 @@ export function App() {
   }, [maneja]);
 
   useEffect(cuidarSonido, []);
+  useEffect(comoUnJuego, []);
   useEffect(() => {
     const d = album.current;
     if (foto && d && !d.open) d.showModal();
@@ -285,10 +287,9 @@ export function App() {
 
   const aqui = cerca !== null && !bajando ? PARADAS[cerca] : null;
   const sostener = (sentido: -1 | 1) => ({
-    onPointerDown: (e: React.PointerEvent<HTMLButtonElement>) => { e.currentTarget.setPointerCapture?.(e.pointerId); pedal(sentido); },
-    onPointerUp: () => pedal(0),
-    onPointerCancel: () => pedal(0),
-    onContextMenu: (e: React.MouseEvent) => e.preventDefault(),
+    onPointerDown: (e: React.PointerEvent<HTMLButtonElement>) => { e.currentTarget.setPointerCapture?.(e.pointerId); hundir(e.currentTarget, true); pedal(sentido); },
+    onPointerUp: (e: React.PointerEvent<HTMLButtonElement>) => { hundir(e.currentTarget, false); pedal(0); },
+    onPointerCancel: (e: React.PointerEvent<HTMLButtonElement>) => { hundir(e.currentTarget, false); pedal(0); },
   });
 
   return (
@@ -348,10 +349,9 @@ export function App() {
             <button
               type="button"
               className="pedal pito"
-              onPointerDown={(e) => { e.currentTarget.setPointerCapture?.(e.pointerId); pitar(); }}
-              onPointerUp={soltarPito}
-              onPointerCancel={soltarPito}
-              onContextMenu={(e) => e.preventDefault()}
+              onPointerDown={(e) => { e.currentTarget.setPointerCapture?.(e.pointerId); hundir(e.currentTarget, true); pitar(); }}
+              onPointerUp={(e) => { hundir(e.currentTarget, false); soltarPito(); }}
+              onPointerCancel={(e) => { hundir(e.currentTarget, false); soltarPito(); }}
               onClick={(e) => { if (!e.detail) { pitar(); soltarPito(); } }}
             >
               Pitar
