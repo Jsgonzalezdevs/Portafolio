@@ -71,6 +71,7 @@ export class Motor {
   /** En qué parte de la pantalla va el carro: 0 a la izquierda, 1 a la derecha. */
   private sitio = -1;
   private pito = -9;
+  private pitando = false;
   /** Cuándo gira la llave y cuándo coge el motor. Antes de eso el carro no se mueve. */
   private llave = Infinity;
   private coge = Infinity;
@@ -99,6 +100,7 @@ export class Motor {
 
   apagar() {
     carroSuena.apagar();
+    this.soltarPito();
     cancelAnimationFrame(this.cuadro);
     window.removeEventListener('resize', this.medir);
   }
@@ -169,9 +171,17 @@ export class Motor {
     carroSuena.apagar();
     this.avisos.motor(false);
   }
+  /** La corneta suena hasta que suelten. */
   pitar() {
     this.pito = this.t;
-    sonar.pito();
+    this.pitando = true;
+    carroSuena.pitar();
+  }
+  soltarPito() {
+    if (!this.pitando) return;
+    this.pitando = false;
+    this.pito = this.t;
+    carroSuena.soltarPito();
   }
   besito() {
     this.corazones = this.t;
@@ -463,7 +473,7 @@ export class Motor {
     carro(c, cx, cy, { giro: this.giro, salto: rebote, el: !afuera, ella: !afuera && juntos, regalos: this.estado.regalos, noche, besito: beso });
     zona('pareja', cx + 20, cy - 62, 84, 60);
     if (!afuera && !juntos) this.pensando(c, cx + 146, cy - 68 + Math.sin(t * 1.8) * 1.5);
-    if (t - this.pito < 0.5) [0, 1, 2].forEach((i) => { c.strokeStyle = `rgba(255,255,255,${0.9 - i * 0.22})`; c.lineWidth = 2; c.beginPath(); c.arc(cx + LARGO - 2, cy - 25, 9 + i * 6, -0.7, 0.7); c.stroke(); });
+    if (this.pitando || t - this.pito < 0.4) [0, 1, 2].forEach((i) => { c.strokeStyle = `rgba(255,255,255,${0.9 - i * 0.22})`; c.lineWidth = 2; c.beginPath(); c.arc(cx + LARGO - 2, cy - 25, 9 + i * 6 + (this.pitando ? Math.abs(Math.sin(t * 22 + i)) * 3 : 0), -0.7, 0.7); c.stroke(); });
     if (beso) for (let i = 0; i < 4; i++) {
       const a = (t - this.corazones) * 34 + i * 7;
       if (a < 58) this.corazon(c, cx + 64 + i * 9 + Math.sin(t * 5 + i) * 4, cy - 66 - a, 3 + (i % 2));

@@ -225,6 +225,7 @@ export function App() {
     motor.current?.pitar();
     descubrir('pito');
   };
+  const soltarPito = () => motor.current?.soltarPito();
   const arrancar = () => {
     setArranco(true);
     motor.current?.prender();
@@ -242,17 +243,20 @@ export function App() {
     const baja = (e: KeyboardEvent) => {
       const boton = e.target instanceof HTMLElement && e.target.closest('button, input, a');
       if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { pedal(e.key === 'ArrowRight' ? 1 : -1); e.preventDefault(); }
-      else if (e.key === ' ' && !e.repeat && !boton) { teclas.current.pitar(); e.preventDefault(); }
+      else if (e.key === ' ' && !boton) { if (!e.repeat) teclas.current.pitar(); e.preventDefault(); }
       else if (e.key === 'Enter' && !e.repeat && !boton) teclas.current.entrar();
       else if (e.key.toLowerCase() === 'm' && !e.repeat && !e.metaKey && !e.ctrlKey) teclas.current.girarLlave();
     };
-    const sube = (e: KeyboardEvent) => { if (e.key.startsWith('Arrow')) pedal(0); };
-    const suelta = () => pedal(0);
+    const sube = (e: KeyboardEvent) => {
+      if (e.key.startsWith('Arrow')) pedal(0);
+      else if (e.key === ' ') soltarPito();
+    };
+    const suelta = () => { pedal(0); soltarPito(); };
     window.addEventListener('keydown', baja);
     window.addEventListener('keyup', sube);
     window.addEventListener('blur', suelta);
     return () => {
-      pedal(0);
+      suelta();
       window.removeEventListener('keydown', baja);
       window.removeEventListener('keyup', sube);
       window.removeEventListener('blur', suelta);
@@ -341,7 +345,17 @@ export function App() {
               <svg viewBox="0 0 24 24" aria-hidden="true" shapeRendering="crispEdges"><path d="M8 2h8v2h2v6h-2v2h-2v9h-2v1h-2V12H8v-2H6V4h2zM10 5v3h4V5zM14 14h3v2h-3zM14 18h2v2h-2z" fill="currentColor" fillRule="evenodd" /></svg>
               Motor
             </button>
-            <button type="button" className="pedal pito" onClick={pitar}>Pitar</button>
+            <button
+              type="button"
+              className="pedal pito"
+              onPointerDown={(e) => { e.currentTarget.setPointerCapture?.(e.pointerId); pitar(); }}
+              onPointerUp={soltarPito}
+              onPointerCancel={soltarPito}
+              onContextMenu={(e) => e.preventDefault()}
+              onClick={(e) => { if (!e.detail) { pitar(); soltarPito(); } }}
+            >
+              Pitar
+            </button>
             <button type="button" className="pedal gas" {...sostener(1)} aria-label="Acelerar: mantén presionado">Acelerar</button>
           </div>
         </>

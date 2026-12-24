@@ -1,9 +1,10 @@
-// Casi todo el sonido se fabrica en el momento; el motor del Renault sí es una grabación.
+// Casi todo el sonido se fabrica en el momento; el motor y la corneta del Renault sí son grabaciones.
 //
 // Los navegadores no dejan sonar nada hasta que la persona toca la página. Por eso
 // el motor se intenta prender al entrar y otra vez con cada toque, y quien quiera
 // saber en qué va usa `estadoSonido` (con `alCambiarSonido` para enterarse).
 
+import { Corneta } from './viaje/corneta';
 import { Maquina, type Mando } from './viaje/maquina';
 
 /** Donde se mezcla: la de verdad (en vivo) o una de grabación, sin parlante. */
@@ -350,17 +351,28 @@ let renault: Maquina | null = null;
 /** Cuándo giró la llave. Si el sonido estaba dormido, el arranque espera un momento. */
 let llave: number | null = null;
 
+let corneta: Corneta | null = null;
 let cinta: AudioBuffer | null = null;
+let cintaCorneta: AudioBuffer | null = null;
 let bajando = false;
 let otroIntento = 0;
 
-/** Baja y prepara la grabación desde que entra, para que esté lista al girar la llave. */
+async function bajar(archivo: string) {
+  const r = await fetch(`/navidad/${archivo}.mp3`);
+  if (!r.ok) throw new Error(`${archivo}: ${r.status}`);
+  return new OfflineAudioContext(1, 1, 44100).decodeAudioData(await r.arrayBuffer());
+}
+
+/** Baja y prepara las grabaciones desde que entra, para que estén listas al girar la llave. */
 async function cargarRenault() {
-  if (cinta || bajando || typeof OfflineAudioContext === 'undefined') return;
+  if ((cinta && cintaCorneta) || bajando || typeof OfflineAudioContext === 'undefined') return;
   bajando = true;
   try {
-    const r = await fetch('/navidad/renault.mp3');
-    if (r.ok) cinta = await new OfflineAudioContext(1, 1, 44100).decodeAudioData(await r.arrayBuffer());
+    // Cada una por su lado: si una no baja, la otra igual suena.
+    await Promise.all([
+      cinta ? null : bajar('renault').then((b) => { cinta = b; }),
+      cintaCorneta ? null : bajar('corneta').then((b) => { cintaCorneta = b; }),
+    ]);
   } catch {
     // sin señal: el carro anda callado y en el próximo intento vuelve a probar
   }
@@ -395,6 +407,17 @@ export const carroSuena = {
     if (!m) return;
     for (let i = 0; i < cuantas; i++) m.puerta(activo()!.ctx.currentTime + en + i * 0.23, 1 - i * 0.07);
   },
+  pitar: () => {
+    const m = activo();
+    if (!m) return;
+    if (!cintaCorneta) return void cargarRenault();
+    corneta ??= new Corneta(m.ctx, m.seco, cintaCorneta);
+    corneta.pitar(m.ctx.currentTime);
+  },
+  soltarPito: () => {
+    const m = activo();
+    if (m) corneta?.soltar(m.ctx.currentTime);
+  },
   paso: (mando: Mando) => {
     if (llave === null) return;
     const m = maquina();
@@ -408,11 +431,6 @@ export const carroSuena = {
 export const sonar = {
   tic: (ultimo = false) => nota(ultimo ? 1320 : 880, ultimo ? 0.35 : 0.14, 0.2, 'triangle', { eco: true }),
 
-  /** Pito de carro viejo: dos notas que no combinan del todo. */
-  pito: () => [0, 0.2].forEach((en) => {
-    nota(392, 0.15, 0.13, 'square', { en });
-    nota(494, 0.15, 0.1, 'square', { en });
-  }),
   frenazo: () => {
     ruido(0.32, 0.13, 'bandpass', 2600, { hasta: 1100 });
     nota(1250, 0.26, 0.035, 'sawtooth', { hasta: 620 });
