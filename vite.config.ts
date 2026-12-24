@@ -1,8 +1,10 @@
+import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { defineConfig, configDefaults, type Plugin } from 'vitest/config'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { negocio, jsonLd } from './src/wilcar/data/negocio.ts'
+import { calendario } from './api/navidad.js'
 
 // sitemap.xml se genera en cada build para que <lastmod> sea siempre la fecha
 // del último despliegue (a mano se quedaba meses atrás).
@@ -78,6 +80,48 @@ const wilcarRutas = (): Plugin => {
   }
 }
 
+// /navidad en dev y preview: la página y la función api/navidad.js, que en Vercel
+// corre sola. Aquí (y solo aquí) se puede fingir la fecha para probar las puertas:
+// /navidad?simular=2026-12-27T08:00:00-05:00
+const clavesLocales = (): Record<number, string> => {
+  try {
+    const leer = (ruta: string) => JSON.parse(readFileSync(resolve(import.meta.dirname, ruta), 'utf8'))
+    const mitades = leer('src/navidad/mitades.json')
+    return Object.fromEntries(leer('regalos.local').regalos.map((r: { dia: number; julian: string }) => [r.dia, mitades[r.dia] + r.julian]))
+  } catch {
+    return {}
+  }
+}
+const navidadRutas = (): Plugin => {
+  const atender = (
+    req: { url?: string },
+    res: { setHeader: (n: string, v: string) => unknown; end: (t: string) => unknown },
+    next: () => void,
+  ) => {
+    const { pathname, search, searchParams } = new URL(req.url ?? '/', 'http://localhost')
+    if (pathname === '/api/navidad') {
+      const simulada = Date.parse(searchParams.get('simular') ?? '')
+      res.setHeader('Content-Type', 'application/json; charset=utf-8')
+      const ahora = Number.isNaN(simulada) ? Date.now() : simulada
+      // «*» es la barra de pruebas: usa las claves de regalos.local, que solo está en esta Mac.
+      const locales = clavesLocales()
+      const claves = Object.fromEntries([25, 26, 27, 28, 29].map((d) => {
+        const pedida = searchParams.get(`k${d}`)
+        return [d, pedida === '*' ? locales[d] : pedida]
+      }))
+      res.end(JSON.stringify(calendario(ahora, claves)))
+      return
+    }
+    if (/^\/navidad\/?$/.test(pathname)) req.url = `/navidad/index.html${search}`
+    next()
+  }
+  return {
+    name: 'navidad-rutas',
+    configureServer: (server) => void server.middlewares.use(atender),
+    configurePreviewServer: (server) => void server.middlewares.use(atender),
+  }
+}
+
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [
@@ -86,6 +130,7 @@ export default defineConfig({
     sitemap(),
     wilcarHead(),
     wilcarRutas(),
+    navidadRutas(),
   ],
   build: {
     sourcemap: false,
@@ -100,6 +145,8 @@ export default defineConfig({
         app: resolve(import.meta.dirname, 'app/index.html'),
         // Sitio de Wilcar (taller en Ibagué): página aparte, bundle propio.
         wilcar: resolve(import.meta.dirname, 'wilcar/index.html'),
+        // Calendario de adviento para Kamila: página aparte, bundle propio.
+        navidad: resolve(import.meta.dirname, 'navidad/index.html'),
       },
     },
   },

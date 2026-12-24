@@ -83,6 +83,12 @@ const App: React.FC = () => {
   const path = window.location.pathname.replace(/\/+$/, '').toLowerCase();
   if (['/cumpleanos-mi-princesa', '/cumpleaños-mi-princesa'].includes(decodeURI(path))) return <Suspense fallback={<div style={{ minHeight: '100vh', background: '#fcf8f4' }} />}><Birthday /></Suspense>;
   if (path === '/ellayyo') return <Suspense fallback={<div style={{ minHeight: '100vh' }} />}><EllaYYo /></Suspense>;
+  // Vercel distingue mayúsculas: /Navidad (el celular la escribe así) no encuentra
+  // la página de /navidad y cae aquí.
+  if (path === '/navidad' && window.location.pathname !== '/navidad') {
+    window.location.replace('/navidad');
+    return null;
+  }
   return <Portfolio />;
 };
 

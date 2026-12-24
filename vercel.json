@@ -56,6 +56,23 @@
       ]
     },
     {
+      "source": "/navidad",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "private, no-store"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    },
+    {
       "source": "/app",
       "headers": [
         {
@@ -89,6 +106,10 @@
     {
       "source": "/wilcar/:path*",
       "destination": "/wilcar/index.html"
+    },
+    {
+      "source": "/navidad",
+      "destination": "/navidad/index.html"
     },
     {
       "source": "/:path*",
