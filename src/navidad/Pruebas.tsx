@@ -32,11 +32,13 @@ export function Pruebas() {
     window.location.href = `/navidad?simular=${fecha}`;
   };
   return (
-    <nav className="pruebas" aria-label="Pruebas, solo en esta Mac">
-      <strong>Solo tú ves esta barra</strong>
-      {SALTOS.map((s) => (
-        <button key={s.nombre} type="button" aria-current={actual === s.fecha} onClick={() => ir(s)}>{s.nombre}</button>
-      ))}
-    </nav>
+    <details className="pruebas">
+      <summary>Pruebas (solo tú ves esto)</summary>
+      <div>
+        {SALTOS.map((s) => (
+          <button key={s.nombre} type="button" aria-current={actual === s.fecha} onClick={() => ir(s)}>{s.nombre}</button>
+        ))}
+      </div>
+    </details>
   );
 }

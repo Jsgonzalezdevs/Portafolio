@@ -8,7 +8,7 @@ interface Props {
   aviso?: ReactNode;
 }
 
-/** Red de seguridad: si una parte falla, el resto del barrio sigue en pie. */
+/** Red de seguridad: si una parte falla, el resto del viaje sigue. */
 export class Red extends Component<Props, { cayo: boolean }> {
   state = { cayo: false };
   static getDerivedStateFromError() {

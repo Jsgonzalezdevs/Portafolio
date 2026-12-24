@@ -65,7 +65,7 @@ export const desdeMedianoche = (ms: number) => (ms - COLOMBIA) - diaDeColombia(m
 /** «25 de diciembre». */
 export const fecha = (ms: number) => new Intl.DateTimeFormat('es-CO', { day: 'numeric', month: 'long', timeZone: 'America/Bogota' }).format(ms);
 
-/** ¿Es de noche en Ibagué? (6 p. m. a 6 a. m., hora de Colombia, UTC-5 fija). */
+/** ¿Es de noche en Colombia? (6 p. m. a 6 a. m., hora de Colombia, UTC-5 fija). */
 export const esDeNoche = (ms: number) => {
   const hora = new Date(ms - COLOMBIA).getUTCHours();
   return hora < 6 || hora >= 18;
@@ -207,5 +207,5 @@ export const useVistos = () => useDias(`${LLAVE}-vistos`);
 export const useNoches = () => useDias(`${LLAVE}-polvora`);
 /** Vales que ya reclamó: quedan sellados. */
 export const useEntregados = () => useDias(`${LLAVE}-entregados`);
-/** Secretos del barrio que ya encontró. */
+/** Secretos del camino que ya encontró. */
 export const useSecretos = () => useDias(`${LLAVE}-secretos`);

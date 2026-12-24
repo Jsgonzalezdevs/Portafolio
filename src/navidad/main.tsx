@@ -6,7 +6,7 @@ import { Red } from './Red';
 
 const aviso = (
   <main className="se-enredo">
-    <h1>Se enredó un cable del barrio</h1>
+    <h1>Se nos varó el Renault</h1>
     <button type="button" className="boton" onClick={() => window.location.reload()}>Volver a entrar</button>
   </main>
 );

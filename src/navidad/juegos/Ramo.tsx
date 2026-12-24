@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import type { PropsJuego } from '../Cuarto';
-import { El, Flor } from '../Figuras';
+import { Flor } from '../Figuras';
 import { recorte } from '../recorte';
 import { sonar } from '../sonido';
+import { figura } from '../viaje/gente';
 
 const META = 11;
 const COLORES = ['#f4639c', '#fffaf0', '#e8508f', '#ffc4da', '#d92a4b'];
@@ -48,7 +49,7 @@ export function Ramo({ onGanar }: PropsJuego) {
       vivas.forEach((f, i) => {
         f.y += f.vel * dt * (1 + llevo.current * 0.05);
         const fx = f.x + Math.sin(ahora / 520 + f.fase) * f.ancho;
-        const boca = h * 0.93 - alto * 0.64;
+        const boca = h * 0.93 - alto * 0.71;
         const enCanasto = Math.abs(fx * w - x * w) < alto * 0.23 && Math.abs(f.y * h - boca) < 30;
         if (enCanasto && llevo.current < META) {
           llevo.current += 1;
@@ -94,7 +95,7 @@ export function Ramo({ onGanar }: PropsJuego) {
   return (
     <div ref={pista} className="juego ramo" onPointerMove={seguir} onPointerDown={seguir}>
       <div className="ramo-dice">
-        <p className="nota" role="status">{listo ? 'Once flores, para la que llega hoy.' : 'Ayúdame a recoger tu ramo. Muéveme con el dedo.'}</p>
+        <p className="nota" role="status">{listo ? 'Once flores, todas para ti.' : 'Ayúdame a recoger tu ramo. Muéveme con el dedo.'}</p>
         <strong className="cuenta-flores" aria-label={`${cuantas} de ${META} flores`}>{cuantas} de {META}</strong>
       </div>
       {COLORES.map((c, i) => (
@@ -102,10 +103,12 @@ export function Ramo({ onGanar }: PropsJuego) {
       ))}
       <div className="pasto" />
       <svg ref={corredor} className="corredor" viewBox="-80 -190 122 192" aria-hidden="true">
-        {PUESTOS.slice(0, cuantas).map(([fx, fy], i) => <g key={i}><path d={`M${fx} ${fy}L-14-104`} stroke="#157a48" strokeWidth="3" /><Flor x={fx - 14} y={fy + 6} r={13} s={i + 4} c={COLORES[i % COLORES.length]} /></g>)}
-        <path d={recorte([[-52, -126], [12, -126], [2, -98], [-42, -98]], 5, 1)} fill="#d8a56b" />
-        <path d="M-50-117H9M-47-108H5" stroke="#a87434" strokeWidth="3" />
-        <El brazos />
+        <image href={figura('el', true)} x="-72" y="-164" width="110" height="166" />
+        <g transform="translate(0 -15)">
+          {PUESTOS.slice(0, cuantas).map(([fx, fy], i) => <g key={i}><path d={`M${fx} ${fy}L-14-104`} stroke="#157a48" strokeWidth="3" /><Flor x={fx - 14} y={fy + 6} r={13} s={i + 4} c={COLORES[i % COLORES.length]} /></g>)}
+          <path d={recorte([[-52, -126], [12, -126], [2, -98], [-42, -98]], 5, 1)} fill="#d8a56b" />
+          <path d="M-50-117H9M-47-108H5" stroke="#a87434" strokeWidth="3" />
+        </g>
       </svg>
     </div>
   );

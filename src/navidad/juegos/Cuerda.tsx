@@ -12,7 +12,7 @@ const FOTOS = [
   { foto: '/navidad/cuerda-5.jpg', alt: 'Nosotros dos dándose un beso bajo un túnel de luces', texto: 'Y este beso lo guardo para siempre.' },
 ];
 
-/** 29: fotos colgadas en una cuerda, como la ropa del barrio. Se jala hasta la última. */
+/** 29: fotos colgadas en una cuerda, como la ropa al sol. Se jala hasta la última. */
 export function Cuerda({ onGanar }: PropsJuego) {
   const raiz = useRef<HTMLDivElement>(null);
   const [cual, setCual] = useState(0);

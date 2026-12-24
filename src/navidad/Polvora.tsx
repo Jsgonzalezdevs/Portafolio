@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { escribirGuion, esFigura, POSE, VOLCANES, type Guion, type Tipo, type Tiro } from './guion';
 import { callarPolvora, grabarPolvora, modoEspectaculo, programar } from './sonido';
 
-// La pólvora de medianoche, en tiras de papel como el resto del barrio: sin
+// La pólvora de medianoche, en tiras cortas de colores como el resto del viaje: sin
 // destellos de pantalla completa, solo trazos de color que se abren y se caen.
 //
 // Aquí solo se dibuja. Qué estalla, cuándo y con qué sonido lo dice guion.ts; el
@@ -65,11 +65,11 @@ function puntosDe(texto: string, ancho: number) {
   const lienzo = document.createElement('canvas');
   const c = lienzo.getContext('2d', { willReadFrequently: true });
   if (!c) return [];
-  c.font = '100px Ranchers, sans-serif';
+  c.font = '100px "Jersey 10", sans-serif';
   const cuerpo = Math.min(230, (100 * ancho) / c.measureText(texto).width);
   lienzo.width = Math.ceil(ancho) + 20;
   lienzo.height = Math.ceil(cuerpo * 1.4);
-  c.font = `${cuerpo}px Ranchers, sans-serif`;
+  c.font = `${cuerpo}px "Jersey 10", sans-serif`;
   c.textAlign = 'center';
   c.textBaseline = 'middle';
   c.fillText(texto, lienzo.width / 2, lienzo.height / 2);
@@ -168,7 +168,7 @@ export function Polvora({ onFin, guion }: { onFin: () => void; guion?: Guion }) 
       if (lleva('11:11')) palabras['11:11'] = puntosDe('11:11', ancho);
       if (lleva('Te amo')) palabras['Te amo'] = puntosDe('Te amo', ancho);
     };
-    if (document.fonts) document.fonts.load('100px Ranchers', 'Te amo 11:11').then(alistarPalabras, alistarPalabras);
+    if (document.fonts) document.fonts.load('100px "Jersey 10"', 'Te amo 11:11').then(alistarPalabras, alistarPalabras);
     else alistarPalabras();
 
     /* ---- los estallidos ---- */
@@ -216,12 +216,9 @@ export function Polvora({ onFin, guion }: { onFin: () => void; guion?: Guion }) 
     };
 
     const volcan = (dt: number) => {
-      const calle = document.querySelector('.carton')?.getBoundingClientRect();
-      if (!calle) return;
-      const y = calle.top + calle.height * 0.955;
-      if (y > h + 60 || y < 0) return;
+      const y = h * 0.8;
       [0.09, 0.36, 0.64, 0.91].forEach((f) => {
-        for (let n = dt * 44; n > Math.random(); n--) chispa(calle.left + calle.width * f, y, -Math.PI / 2 + entre(-0.24, 0.24), entre(260, 470), { color: uno(['#ffd23f', '#ffd23f', '#fffaf0', '#ff7fb6']), dura: entre(0.7, 1.1), peso: 620, freno: 0.5, cola: 0.045, grosor: 3.4 });
+        for (let n = dt * 44; n > Math.random(); n--) chispa(w * f, y, -Math.PI / 2 + entre(-0.24, 0.24), entre(260, 470), { color: uno(['#ffd23f', '#ffd23f', '#fffaf0', '#ff7fb6']), dura: entre(0.7, 1.1), peso: 620, freno: 0.5, cola: 0.045, grosor: 3.4 });
       });
     };
 
@@ -242,7 +239,7 @@ export function Polvora({ onFin, guion }: { onFin: () => void; guion?: Guion }) 
       if (completo && VOLCANES.some(([a, b]) => t > a && t < b)) volcan(dt);
       c.clearRect(0, 0, w, h);
 
-      // Cuando el cielo dibuja algo, el barrio se oscurece un momento para que se vea.
+      // Cuando el cielo dibuja algo, el pueblo se oscurece un momento para que se vea.
       const pose = figura ? t - figura.desde : 0;
       const dibuja = (figura && pose < POSE - 0.4) || chispas.some((s) => s.letra && s.edad < 3.3);
       sombra += ((dibuja ? 0.86 : 0) - sombra) * Math.min(1, dt * 6);

@@ -4,6 +4,8 @@
 // el motor se intenta prender al entrar y otra vez con cada toque, y quien quiera
 // saber en qué va usa `estadoSonido` (con `alCambiarSonido` para enterarse).
 
+import { Maquina, type Mando } from './viaje/maquina';
+
 /** Donde se mezcla: la de verdad (en vivo) o una de grabación, sin parlante. */
 interface Mesa {
   ctx: BaseAudioContext;
@@ -341,9 +343,57 @@ export function callarPolvora() {
   enElAire.clear();
 }
 
+/* ---------- el Renault ---------- */
+
+let renault: Maquina | null = null;
+/** Cuándo giró la llave. Si el sonido estaba dormido, el arranque espera un momento. */
+let llave: number | null = null;
+
+const maquina = () => {
+  const m = activo();
+  if (!m) return null;
+  return (renault ??= new Maquina(m.ctx, m.seco));
+};
+
+/** Sonidos del carro. Con el sonido apagado o dormido no hacen nada y luego se ponen al día. */
+export const carroSuena = {
+  prender: () => {
+    llave = performance.now();
+  },
+  apagar: () => {
+    llave = null;
+    const m = activo();
+    if (m) renault?.apagar(m.ctx.currentTime);
+  },
+  puertas: (cuantas: number, en = 0) => {
+    const m = maquina();
+    if (!m) return;
+    for (let i = 0; i < cuantas; i++) m.puerta(activo()!.ctx.currentTime + en + i * 0.23, 1 - i * 0.07);
+  },
+  paso: (dt: number, mando: Mando) => {
+    if (llave === null) return;
+    const m = maquina();
+    if (!m) return;
+    const t = activo()!.ctx.currentTime;
+    if (!m.prendida) m.prender(t, performance.now() - llave > 1500);
+    m.paso(dt, t, mando);
+  },
+};
+
 export const sonar = {
   tic: (ultimo = false) => nota(ultimo ? 1320 : 880, ultimo ? 0.35 : 0.14, 0.2, 'triangle', { eco: true }),
 
+  /** Pito de carro viejo: dos notas que no combinan del todo. */
+  pito: () => [0, 0.2].forEach((en) => {
+    nota(392, 0.15, 0.13, 'square', { en });
+    nota(494, 0.15, 0.1, 'square', { en });
+  }),
+  frenazo: () => {
+    ruido(0.32, 0.13, 'bandpass', 2600, { hasta: 1100 });
+    nota(1250, 0.26, 0.035, 'sawtooth', { hasta: 620 });
+  },
+  mu: () => nota(175, 0.95, 0.2, 'sawtooth', { hasta: 118, eco: true }),
+  campana: () => [660, 1320, 1985].forEach((hz, i) => nota(hz, 1.7 - i * 0.4, 0.15 / (i + 1), 'sine', { eco: true })),
   toc: () => [0, 0.15].forEach(golpe),
   bisagra: () => {
     ruido(0.34, 0.1, 'bandpass', 700, { hasta: 1900 });

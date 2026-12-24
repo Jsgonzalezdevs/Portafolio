@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { PropsJuego } from '../Cuarto';
 import { sonar } from '../sonido';
+import { retrato } from '../viaje/gente';
 
 /** La primera opción es la correcta; en pantalla salen en otro orden. */
 const PREGUNTAS = [
@@ -46,14 +47,19 @@ export function Preguntas({ onGanar }: PropsJuego) {
 
   return (
     <div className="juego preguntas">
-      <p className="cuantas-van">Pregunta {n + 1} de {PREGUNTAS.length}</p>
-      <h2 key={n}>{p}</h2>
+      <div className="pregunta">
+        <img src={retrato('el')} alt="" />
+        <div>
+          <p className="cuantas-van">Pregunta {n + 1} de {PREGUNTAS.length}</p>
+          <h2 key={n}>{p}</h2>
+        </div>
+        <p className="nota" role="status">{bien ? dice : malas.length ? MAL[(regano - 1) % MAL.length] : ' '}</p>
+      </div>
       <div className="opciones">
         {ORDEN[n].map((i) => (
           <button key={`${n}-${i}`} type="button" className={bien && i === 0 ? 'correcta' : malas.includes(i) ? 'mala' : ''} disabled={malas.includes(i)} onClick={() => responder(i)}>{o[i]}</button>
         ))}
       </div>
-      <p className="nota" role="status">{bien ? dice : malas.length ? MAL[(regano - 1) % MAL.length] : ' '}</p>
     </div>
   );
 }
