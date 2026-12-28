@@ -92,7 +92,8 @@
   ],
   "redirects": [
     { "source": "/wilcar-ibague", "destination": "/wilcar", "permanent": true },
-    { "source": "/wilcar-ibague/:path*", "destination": "/wilcar/:path*", "permanent": true }
+    { "source": "/wilcar-ibague/:path*", "destination": "/wilcar/:path*", "permanent": true },
+    { "source": "/webs", "destination": "https://claude.ai/artifact/MPYcuSbC8gVmpNxUTYzwMx", "permanent": false }
   ],
   "rewrites": [
     {
